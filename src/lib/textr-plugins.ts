@@ -110,24 +110,6 @@ function math(input: string): string {
 }
 
 /**
- * Textr plugin: a function that replaces <br> <br/> <br /> <BR> <BR/> <BR /> with the <br /> mark.
- *
- * @type {import('remark-textr').TextrPlugin}
- */
-function breakline(input: string): string {
-  return input.replace(/<br\s*\/?>/gi, "<br />");
-}
-
-/**
- * Textr plugin: a function that replaces <hr> <hr/> <hr /> <HR> <HR/> <HR /> with the <hr /> mark.
- *
- * @type {import('remark-textr').TextrPlugin}
- */
-function horizontalline(input: string): string {
-  return input.replace(/<hr\s*\/?>/gi, "<hr />");
-}
-
-/**
  * Textr plugin: a function that replaces << >> with the « » mark.
  *
  * @type {import('remark-textr').TextrPlugin}
@@ -177,4 +159,4 @@ function orEqual(input: string): string {
     .replace(smallerOrEqualThanPattern, `$1${nnbspace}≤${nnbspace}$2`);
 }
 
-export { trademarks, typographic, math, orEqual, breakline, horizontalline, guillemets };
+export { trademarks, typographic, math, orEqual, guillemets };

@@ -74,6 +74,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "unified": "^11.0.4",
+    "vfile": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
@@ -105,8 +106,7 @@
     "remark-mdx-remove-expressions": "^1.0.11",
     "remark-smartypants": "^3.1.0",
     "remark-supersub": "^1.0.0",
-    "remark-textr": "^6.1.0",
-    "vfile": "^6.0.3"
+    "remark-textr": "^6.1.0"
   },
   "peerDependencies": {
     "unified": "^11"

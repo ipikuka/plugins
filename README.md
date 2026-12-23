@@ -248,20 +248,13 @@ console.log(mdxSource.scope.toc); // now it has table of contents
 // ...
 ```
 
-## Utils
+## `<` in MDX
 
-The package exposes one utility function which is called `prepare`.
+The MDX parser treats every `<` as the start of JSX, so it normally crashes on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`.
 
-### prepare(source: Compatible)
+For `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text, and `<br>`, `<br/>`, `<hr>`, `<hr />` etc. (any case) as void elements. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
 
-> [!WARNING]
-> **Deprecated**, you don't need it anymore, and it will be removed in the next major version.
-
-The MDX parser treats every `<` as the start of JSX, so it used to crash on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`. The `prepare` function rewrote the raw source before parsing to avoid that, but it couldn't tell code, expressions and blockquotes apart, so `a << b` inside a code block became `a « b`, and `>> quote` lost its nesting.
-
-Now, for `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text and unclosed `<br>` / `<hr>` as void elements. Code blocks, inline code, expressions, ESM and real JSX are left as they are, and the typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
-
-If you still call `prepare`, the result is the same for regular text.
+An unclosed tag that could be real JSX, like `a <b`, is still an error.
 
 ## Syntax tree
 

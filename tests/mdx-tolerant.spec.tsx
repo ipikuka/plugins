@@ -1,9 +1,7 @@
 import { describe, test, expect } from "vitest";
-import { VFile } from "vfile";
 
 import { renderStatic } from "./utils/next-mdx-remote-client.js";
 import { renderStatic as renderStaticNmr } from "./utils/next-mdx-remote.js";
-import { prepare } from "../src/index.js";
 
 const components = {
   Comp: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,
@@ -104,28 +102,5 @@ describe("remark-mdx-tolerant, compatibility", () => {
     const source = "a << b <= c<br>\n\n>> nested\n\n`x << 1`";
 
     expect(await renderStaticNmr(source)).toBe(await renderStatic(source));
-  });
-
-  // ******************************************
-  test("prepare() before the plugins gives the same result where it is safe", async () => {
-    const source = "<<russian>> a <= b, c >= d<br>\n\n<hr>";
-
-    expect(await render(String(prepare(source)))).toBe(await render(source));
-  });
-});
-
-describe("prepare (deprecated)", () => {
-  // ******************************************
-  test("converts the source string", () => {
-    expect(prepare("a<br>b<HR> 1 <= 2, 3 >= 1 <<x>>")).toBe(
-      "a<br />b<hr /> 1\u202F≤\u202F2, 3\u202F≥\u202F1 «\u202Fx\u202F»",
-    );
-  });
-
-  // ******************************************
-  test("returns a non-string source as it is", () => {
-    const file = new VFile("a <= b");
-
-    expect(prepare(file)).toBe(file);
   });
 });

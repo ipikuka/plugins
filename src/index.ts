@@ -5,7 +5,6 @@ import { remarkPlugins } from "./lib/remark.js";
 import { rehypePlugins } from "./lib/rehype.js";
 import { recmaPlugins } from "./lib/recma.js";
 
-export { prepare } from "./lib/utils.js";
 export type { TocItem };
 
 export type Options = {
