@@ -452,7 +452,6 @@ describe("remark-gfm", () => {
         visit <a href="http://www.commonmark.org">www.commonmark.org</a> and{" "}
         <a href="https://example.com">https://example.com</a>
       </p>
-
       <table>
         <thead>
           <tr>
@@ -502,7 +501,6 @@ describe("remark-gfm", () => {
         visit <a href="http://www.commonmark.org">www.commonmark.org</a> and{" "}
         <a href="https://example.com">https://example.com</a>
       </p>
-
       <table>
         <thead>
           <tr>
