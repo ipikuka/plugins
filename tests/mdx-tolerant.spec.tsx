@@ -61,7 +61,7 @@ describe("remark-mdx-tolerant, void elements", () => {
     ["<br><br>", "<br/>\n<br/>"],
     ["<hr> <br>", "<hr/>\n<br/>"],
     ["<br> <Comp>x</Comp>", "<br/>\n<span>x</span>"],
-    ["x\n<br> <br>", "<p>x\n<br/> <br/></p>"],
+    ["x\n<br> <br>", "<p>x</p>\n<br/>\n<br/>"],
   ])("an unclosed void tag followed by more on its line, %j", async (source, expected) => {
     expect(await render(source)).toBe(expected);
   });

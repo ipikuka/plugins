@@ -3,10 +3,7 @@ import { unified } from "unified";
 import type { Root } from "mdast";
 
 import { renderStatic } from "./utils/next-mdx-remote-client.js";
-import remarkGuillemets, {
-  convertGuillemets,
-  type GuillemetsOptions,
-} from "../src/lib/remark-guillemets.js";
+import remarkGuillemets, { convertGuillemets, type GuillemetsOptions } from "remark-guillemets";
 
 const NARROW = "\u202F";
 const NOBREAK = "\u00A0";

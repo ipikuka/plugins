@@ -28,13 +28,13 @@ If you don't want to install and configure any specific remark, rehype and recma
 The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - @richardtowers/remark-abbr
-- remark-mdx-tolerant (internal, for MDX only, see [`<` in MDX](#-in-mdx))
+- remark-mdx-tolerant (for MDX only, see [`<` in MDX](#-in-mdx))
 - remark-mdx-remove-expressions (onlyDangerousExpressions)
 - remark-smartypants
 - remark-flexible-markers
 - remark-ins
 - remark-gfm
-- remark-guillemets (internal, `<<` `>>` to `«` `»`)
+- remark-guillemets (`<<` `>>` to `«` `»`, see [Guillemets](#guillemets))
 - remark-textr (with custom textr-plugins)
 - remark-definition-list
 - remark-flexible-paragraphs
@@ -253,17 +253,18 @@ console.log(mdxSource.scope.toc); // now it has table of contents
 
 The MDX parser treats every `<` as the start of JSX, so it normally crashes on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`.
 
-For `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text, and the unclosed, lowercase `<br>` and `<hr>` as void elements, the same as `<br />` and `<hr />`. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
+For `format: "mdx"`, the plugins include [`remark-mdx-tolerant`](https://www.npmjs.com/package/remark-mdx-tolerant) that parses those sequences as text, and the unclosed, lowercase `<br>` and `<hr>` as void elements, the same as `<br />` and `<hr />`. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
 
 Left to MDX as usual:
 
 - self-closing `<br />` and `<hr />`, which MDX already handles;
 - any uppercase name, since in MDX `<Br />` or `<HR />` is a component reference; so an unclosed `<BR>` is still an error, write `<br>` or `<br />` instead;
-- an unclosed tag that could be real JSX, like `a <b`, which is still an error.
+- an unclosed tag that could be real JSX, like `a <b`, which is still an error;
+- a line that has only JSX tags on it, like `<Comp /> <br>`, where `<br>` is still an open tag; write `<br />` there, or put `<br>` on its own line.
 
 ## Guillemets
 
-`<<` and `>>` become the guillemets `«` and `»`, with a narrow no-break space (U+202F) inside, the same way for markdown and MDX:
+`<<` and `>>` become the guillemets `«` and `»` with [`remark-guillemets`](https://www.npmjs.com/package/remark-guillemets), with a narrow no-break space (U+202F) inside, the same way for markdown and MDX:
 
 - only **pairs** are converted, in the same paragraph, heading or table cell: `<<russian>>` gives `« russian »`, while `m << M` or `echo a >> log.txt` are left as written;
 - `(<<)` and `(>>)` are the **math form**, never paired as quotes: they become the math signs `≪` (much less-than) and `≫` (much greater-than), so `a (<<) b (>>) c` gives `a ≪ b ≫ c`, like `(x)` gives `×`;

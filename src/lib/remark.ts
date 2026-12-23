@@ -21,8 +21,8 @@ import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import remarkAbbr from "@richardtowers/remark-abbr";
 import remarkFootnotesExtra from "remark-footnotes-extra";
 
-import remarkMdxTolerant from "./remark-mdx-tolerant.js";
-import remarkGuillemets from "./remark-guillemets.js";
+import remarkMdxTolerant from "remark-mdx-tolerant";
+import remarkGuillemets from "remark-guillemets";
 
 import { trademarks, typographic, math, orEqual } from "./textr-plugins.js";
 import { toTitleCase } from "./utils.js";
