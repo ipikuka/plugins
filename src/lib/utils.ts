@@ -20,6 +20,10 @@ export function toTitleCase(str: string | undefined) {
 // prettier-ignore
 const pipe = <T>(...fns: ((param: T) => T)[]) => (x: T) => fns.reduce((v, f) => f(v), x);
 
+/**
+ * @deprecated Not needed anymore, the plugins handle `<<`, `<=`, `<br>` etc. for MDX
+ * without touching code, expressions and blockquotes. Will be removed in the next major.
+ */
 export function prepare(source: Compatible): Compatible {
   if (typeof source !== "string") return source;
 

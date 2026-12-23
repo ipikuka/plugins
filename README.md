@@ -85,7 +85,7 @@ Let's create a wrapper for `serialize` function of **`next-mdx-remote-client`** 
 
 import { serialize as serialize_ } from "next-mdx-remote-client/serialize";
 import type { SerializeResult, SerializeProps } from "next-mdx-remote-client/serialize";
-import { plugins, prepare, type TocItem } from "@ipikuka/plugins";
+import { plugins, type TocItem } from "@ipikuka/plugins";
 
 export async function serialize<
   TFrontmatter extends Record<string, unknown> = Record<string, unknown>,
@@ -98,10 +98,9 @@ export async function serialize<
 
   const format_ = mdxOptions?.format;
   const format = format_ === "md" || format_ === "mdx" ? format_ : "mdx";
-  const processedSource = format === "mdx" ? prepare(source) : source;
 
   return await serialize_<TFrontmatter, TScope>({
-    source: processedSource,
+    source,
     options: {
       mdxOptions: {
         ...mdxOptions,
@@ -120,7 +119,7 @@ Let's create another wrapper for `serialize` function of **`next-mdx-remote`** a
 // serialize.ts
 
 import { serialize as serialize_, type SerializeOptions } from "next-mdx-remote/serialize";
-import { plugins, prepare, type TocItem } from "@ipikuka/plugins";
+import { plugins, type TocItem } from "@ipikuka/plugins";
 import { type Compatible } from "vfile";
 
 export async function serialize<
@@ -134,9 +133,8 @@ export async function serialize<
 
   const { format: format_, ...rest } = mdxOptions || {};
   const format = format_ === "md" || format_ === "mdx" ? format_ : "mdx";
-  const processedSource = format === "mdx" ? prepare(source) : source;
 
-  return await serialize_<TScope & { toc?: TocItem[] }, TFrontmatter>(processedSource, {
+  return await serialize_<TScope & { toc?: TocItem[] }, TFrontmatter>(source, {
     parseFrontmatter,
     scope: { ...scope, toc },
     mdxOptions: {
@@ -256,9 +254,14 @@ The package exposes one utility function which is called `prepare`.
 
 ### prepare(source: Compatible)
 
-It is for MDX source (not markdown) to correct breaklines to `<br/>`, horizontal lines to `<hr/>`, guillements to `« »` and or equals signs to `≤` and `≥`. The `prepare` function accepts `Compatible` (see `vfile`) but check if it is `string`, otherwise do nothing.
+> [!WARNING]
+> **Deprecated**, you don't need it anymore, and it will be removed in the next major version.
 
-The reason for having `prepare` function is that **remark parser** and **mdx parser** are different.
+The MDX parser treats every `<` as the start of JSX, so it used to crash on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`. The `prepare` function rewrote the raw source before parsing to avoid that, but it couldn't tell code, expressions and blockquotes apart, so `a << b` inside a code block became `a « b`, and `>> quote` lost its nesting.
+
+Now, for `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text and unclosed `<br>` / `<hr>` as void elements. Code blocks, inline code, expressions, ESM and real JSX are left as they are, and the typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
+
+If you still call `prepare`, the result is the same for regular text.
 
 ## Syntax tree
 
