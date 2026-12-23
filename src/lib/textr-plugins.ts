@@ -144,8 +144,8 @@ function guillemets(input: string): string {
     .replace(leftAnglePattern, leftMark)
     .replace(rightAnglePattern, rightMark);
 
-  const leftMarkPattern = /(?<![(])«(?![)]) */g;
-  const rightMarkPattern = / *(?<![(])»(?![)])/g;
+  const leftMarkPattern = /(?<![(])«(?![)])[ \u202F]*/g; // idempotent: also eats an existing narrow nbsp
+  const rightMarkPattern = /[ \u202F]*(?<![(])»(?![)])/g;
 
   const _space_fixed = _fixed
     .replace(leftMarkPattern, `${leftMark}${nnbspace}`)
