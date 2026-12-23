@@ -49,14 +49,15 @@ function trademarks(input: string): string {
  * @type {import('remark-textr').TextrPlugin}
  */
 function typographic(input: string): string {
-  const REGEX = /\+-|\.\.|\?\?\?\?|!!!!|,,| +| [.,]/;
+  const REGEX = /\+-|\.\.|\?\?\?\?|!!!!|,,| {2,}| [.,]/;
 
   if (!REGEX.test(input)) return input;
 
   return (
     input
-      // .. ... ....... -> …
-      .replace(/\.{2,}/g, "…")
+      // .. ... ....... -> …, only where it ends a word: not when a letter, a
+      // digit, `_`, `/` or `\` follows, so `../src`, `1..10`, `a..z` stay
+      .replace(/\.{2,}(?![.\p{L}\p{N}_/\\])/gu, "…")
       // ?..... & !..... -> ?.. & !..
       .replace(/([!?])…/g, "$1..")
       // ???? & !!!!!! -> ??? & !!!
@@ -65,8 +66,9 @@ function typographic(input: string): string {
       .replace(/,{2,}/g, ",")
       // single space
       .replace(/ +/g, " ")
-      // remove the space before comma or dot
-      .replace(/ ([.,])/g, "$1")
+      // remove the space before comma or dot, only when a space or the end
+      // follows the mark, so `the file .gitignore` and `with .NET` stay
+      .replace(/ ([.,])(?=\s|$)/g, "$1")
   );
 }
 
