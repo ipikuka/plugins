@@ -35,11 +35,9 @@ type RemarkOptions = {
 export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
   return [
     remarkAbbr,
+    remarkMdxTolerant, // for MDX only, it does nothing without MDX (in markdown)
     ...(format === "mdx"
-      ? [
-          remarkMdxTolerant,
-          [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable,
-        ]
+      ? [[remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable]
       : []),
     [smartypants, { dashes: "oldschool" }],
     [remarkFlexibleMarkers, { doubleEqualityCheck: "=:=" }],
