@@ -7,7 +7,7 @@ import rehypePreLanguage from "rehype-pre-language";
 import rehypeCodeMeta from "rehype-code-meta";
 import rehypePrismPlus from "rehype-prism-plus";
 import rehypeRaw from "rehype-raw";
-import rehypeSlug from "rehype-slug";
+import rehypeFlexibleSlug from "rehype-flexible-slug";
 import rehypeImageToolkit from "rehype-image-toolkit";
 import { h } from "hastscript";
 
@@ -23,7 +23,7 @@ const nodeTypes = [
 export const rehypePlugins: PluggableList = [
   rehypeCodeMeta, // copy code.data.meta to code.properties.metastring
   [rehypeRaw, { passThrough: nodeTypes }], // allow HTML elements in markdown, "passThrough" is for mdx
-  rehypeSlug, // add id to headings.
+  rehypeFlexibleSlug, // add id to headings.
   [
     rehypeAutolinkHeadings, // add link to headings back to themselves.
     {

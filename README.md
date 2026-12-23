@@ -51,7 +51,7 @@ The **rehype plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - rehype-code-meta
 - rehype-raw
-- rehype-slug
+- rehype-flexible-slug
 - rehype-autolink-headings
 - rehype-prism-plus
 - rehype-pre-language
