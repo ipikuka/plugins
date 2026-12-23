@@ -60,11 +60,7 @@ describe("serialize", () => {
 
     const mdxSource = await serialize({ source: "<Test />" });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     const result = ReactDOMServer.renderToStaticMarkup(
       <TestContext.Provider value="provider-value">
@@ -86,11 +82,7 @@ describe("serialize", () => {
   test("with MDXProvider providing custom components", async () => {
     const mdxSource = await serialize({ source: "<Test />" });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     const result = ReactDOMServer.renderToStaticMarkup(
       <MDXProvider
@@ -109,11 +101,7 @@ describe("serialize", () => {
   test("supports component names with a .", async () => {
     const mdxSource = await serialize({ source: "<motion.p />" });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     const result = ReactDOMServer.renderToStaticMarkup(
       <MDXClient
@@ -170,11 +158,7 @@ describe("serialize", () => {
       },
     });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     // Validating type correctness here, this should not error
     expect(<MDXClient {...mdxSource} />).toBeTruthy();
@@ -200,11 +184,7 @@ describe("serialize", () => {
       },
     });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     // Validating type correctness here, this should not error
     expect(<MDXClient {...mdxSource} />).toBeTruthy();
@@ -231,11 +211,7 @@ describe("serialize", () => {
       },
     });
 
-    if ("error" in mdxSource) {
-      expect(mdxSource.error.message).not.toBe(mdxSource.error.message);
-
-      return;
-    }
+    if ("error" in mdxSource) throw mdxSource.error;
 
     // Validating type correctness here, this should not error
     expect(<MDXClient {...mdxSource} />).toBeTruthy();
@@ -263,19 +239,20 @@ describe("serialize", () => {
 
   // ******************************************
   test("prints helpful message from compile error", async () => {
-    try {
-      await serialize({ source: "This is very bad <GITHUB_USER>" });
-    } catch (error) {
-      expect(error).toMatchInlineSnapshot(`
-        [Error: [next-mdx-remote] error compiling MDX:
-        Expected a closing tag for \`<GITHUB_USER>\` (1:18-1:31) before the end of \`paragraph\`
-        
-        > 1 | This is very bad <GITHUB_USER>
-            |                  ^
-        
-        More information: https://mdxjs.com/docs/troubleshooting-mdx]
-      `);
-    }
+    const mdxSource = await serialize({ source: "This is very bad <GITHUB_USER>" });
+
+    // next-mdx-remote-client does not throw, it gives the error in the result
+    if (!("error" in mdxSource)) throw new Error("expected a compile error");
+
+    expect(mdxSource.error.message).toMatchInlineSnapshot(`
+      "[next-mdx-remote-client] error compiling MDX:
+      Expected a closing tag for \`<GITHUB_USER>\` (1:18-1:31) before the end of \`paragraph\`
+
+      > 1 | This is very bad <GITHUB_USER>
+          |                  ^
+
+      More information: https://mdxjs.com/docs/troubleshooting-mdx"
+    `);
   });
 
   // ******************************************

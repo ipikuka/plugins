@@ -33,7 +33,7 @@ export default defineConfig(
   },
   {
     name: "javascript",
-    files: ["**/*.ts"],
+    files: ["**/*.ts?(x)"],
     rules: {
       "@typescript-eslint/no-unused-expressions": [
         "error",
@@ -49,7 +49,7 @@ export default defineConfig(
     ...tseslint.configs.disableTypeChecked,
   },
   {
-    files: ["tests/**/*.spec.ts"],
+    files: ["tests/**/*.spec.ts?(x)"],
     ...vitest.configs.recommended,
   },
   eslintPluginPrettierRecommended,

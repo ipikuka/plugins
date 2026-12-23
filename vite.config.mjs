@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 /// <reference types="vitest" />
 export default defineConfig({
   test: {
-    include: ["tests/**/*.spec.tsx"],
+    include: ["tests/**/*.spec.ts?(x)"],
     coverage: {
       provider: "v8",
       reporter: [
@@ -11,7 +11,7 @@ export default defineConfig({
         ["json", { file: "coverage.json" }],
         "text",
       ],
-      exclude: ["archive", "tests/**", "**/*.d.ts", "eslint.config.js", "vite.config.mjs"],
+      include: ["src/**/*.ts?(x)"],
       thresholds: {
         lines: 100,
         functions: 100,

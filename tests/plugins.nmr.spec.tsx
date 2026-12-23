@@ -463,7 +463,7 @@ describe("superscript subscript", () => {
 
 describe("remark-gfm", () => {
   // ******************************************
-  test("remark-flexible-paragraphs in MDX", async () => {
+  test("remark-gfm in MDX", async () => {
     const source = dedent(`
       ~one~, ~~two~~
 
@@ -512,7 +512,7 @@ describe("remark-gfm", () => {
   });
 
   // ******************************************
-  test("remark-flexible-paragraphs in markdown", async () => {
+  test("remark-gfm in markdown", async () => {
     const source = dedent(`
       ~one~, ~~two~~
 
@@ -727,7 +727,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-paragraphs in MDX", async () => {
+  test("remark-flexible-paragraphs alignments in MDX", async () => {
     const source = dedent(`
       ~> hello
       ~|> hello
@@ -788,7 +788,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-paragraphs in markdown", async () => {
+  test("remark-flexible-paragraphs alignments in markdown", async () => {
     const source = dedent(`
       ~> hello
       ~|> hello

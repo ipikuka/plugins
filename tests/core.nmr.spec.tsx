@@ -218,10 +218,7 @@ describe("serialize", () => {
 
   // ******************************************
   test("prints helpful message from compile error", async () => {
-    try {
-      await serialize("This is very bad <GITHUB_USER>");
-    } catch (error) {
-      expect(error).toMatchInlineSnapshot(`
+    await expect(serialize("This is very bad <GITHUB_USER>")).rejects.toMatchInlineSnapshot(`
         [Error: [next-mdx-remote] error compiling MDX:
         Expected a closing tag for \`<GITHUB_USER>\` (1:18-1:31) before the end of \`paragraph\`
         
@@ -230,7 +227,6 @@ describe("serialize", () => {
         
         More information: https://mdxjs.com/docs/troubleshooting-mdx]
       `);
-    }
   });
 
   // ******************************************
