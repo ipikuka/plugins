@@ -22,6 +22,8 @@ import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import remarkAbbr from "@richardtowers/remark-abbr";
 import remarkFootnotesExtra from "remark-footnotes-extra";
 
+import remarkMdxTolerant from "./remark-mdx-tolerant.js";
+
 import { trademarks, typographic, math, guillemets, orEqual } from "./textr-plugins.js";
 import { toTitleCase } from "./utils.js";
 
@@ -34,7 +36,10 @@ export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
   return [
     remarkAbbr,
     ...(format === "mdx"
-      ? [[remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable]
+      ? [
+          remarkMdxTolerant,
+          [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable,
+        ]
       : []),
     ...(format === "md" ? [remarkFixGuillemets] : []),
     [smartypants, { dashes: "oldschool" }],
@@ -44,10 +49,7 @@ export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
     [
       remarkTextr,
       {
-        plugins:
-          format === "md"
-            ? [orEqual, guillemets, trademarks, typographic, math] // order is matter
-            : [trademarks, typographic, math], // order is matter
+        plugins: [orEqual, guillemets, trademarks, typographic, math], // order is matter
       },
     ],
     remarkDefinitionList,
