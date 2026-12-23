@@ -28,7 +28,7 @@ export const rehypePlugins: PluggableList = [
     rehypeAutolinkHeadings, // add link to headings back to themselves.
     {
       behavior: "prepend",
-      properties: { className: "anchor-copylink" },
+      properties: { className: ["anchor-copylink"] },
       content: () => [h("icon.copylink")],
     } as AutoLinkHeadingsOptions,
   ],
