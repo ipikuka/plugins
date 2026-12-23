@@ -41,9 +41,9 @@ describe("remark-mdx-tolerant, void elements", () => {
     ["line<br>next", "<p>line<br/>next</p>"],
     ["a <br > b", "<p>a <br/> b</p>"],
     ["<br>", "<br/>"],
-    ["<BR/>", "<br/>"],
+    ["<br  >", "<br/>"],
     ["<hr>", "<hr/>"],
-    ["<HR />  ", "<hr/>"],
+    ["<hr>  ", "<hr/>"],
     ["line<br/>next\n<hr/>\nend", "<p>line<br/>next</p>\n<hr/>\n<p>end</p>"],
   ])("%j", async (source, expected) => {
     expect(await render(source)).toBe(expected);
@@ -53,6 +53,50 @@ describe("remark-mdx-tolerant, void elements", () => {
   test("a void tag followed by text on its line is a text element", async () => {
     expect(await render("<br> text")).toBe("<p><br/> text</p>");
   });
+
+  // ******************************************
+  test.each([
+    ["<br> <br>", "<br/>\n<br/>"],
+    ["<br><br>", "<br/>\n<br/>"],
+    ["<hr> <br>", "<hr/>\n<br/>"],
+    ["<br> <Comp>x</Comp>", "<br/>\n<span>x</span>"],
+    ["x\n<br> <br>", "<p>x\n<br/> <br/></p>"],
+  ])("an unclosed void tag followed by more on its line, %j", async (source, expected) => {
+    expect(await render(source)).toBe(expected);
+  });
+
+  // ******************************************
+  test("a void tag with its closing tag is left to MDX as real JSX", async () => {
+    expect(await render("<br></br>")).toBe("<br/>");
+    expect(await render("<hr> </hr>")).toBe("<hr/>");
+    expect(await render("a <br></br> b")).toBe("<p>a <br/> b</p>");
+  });
+
+  // ******************************************
+  test("self-closing forms are left to MDX, which makes the same element", async () => {
+    expect(await render("<br/>")).toBe("<br/>");
+    expect(await render("a <br /> b")).toBe("<p>a <br/> b</p>");
+    expect(await render("<hr />")).toBe("<hr/>");
+  });
+
+  // ******************************************
+  test("an uppercase name is a component reference, not touched", async () => {
+    const Line = () => <i>component</i>;
+    const options = { components: { BR: Line, Br: Line, HR: Line, Hr: Line } };
+
+    expect(await renderStatic("<BR />", options)).toBe("<i>component</i>");
+    expect(await renderStatic("a <Br /> b", options)).toBe("<p>a <i>component</i> b</p>");
+    expect(await renderStatic("<HR />", options)).toBe("<i>component</i>");
+    expect(await renderStatic("<Hr>x</Hr>", options)).toBe("<i>component</i>");
+  });
+
+  // ******************************************
+  test.each(["<BR>", "<Hr>", "a <bR> b"])(
+    "an unclosed uppercase tag is an error, %j",
+    async (source) => {
+      await expect(render(source)).rejects.toThrow();
+    },
+  );
 
   // ******************************************
   test("a void tag with attributes is left to MDX as real JSX", async () => {

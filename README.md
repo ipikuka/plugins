@@ -252,9 +252,13 @@ console.log(mdxSource.scope.toc); // now it has table of contents
 
 The MDX parser treats every `<` as the start of JSX, so it normally crashes on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`.
 
-For `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text, and `<br>`, `<br/>`, `<hr>`, `<hr />` etc. (any case) as void elements. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
+For `format: "mdx"`, the plugins include an internal micromark extension that parses those sequences as text, and the unclosed, lowercase `<br>` and `<hr>` as void elements, the same as `<br />` and `<hr />`. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
 
-An unclosed tag that could be real JSX, like `a <b`, is still an error.
+Left to MDX as usual:
+
+- self-closing `<br />` and `<hr />`, which MDX already handles;
+- any uppercase name, since in MDX `<Br />` or `<HR />` is a component reference; so an unclosed `<BR>` is still an error, write `<br>` or `<br />` instead;
+- an unclosed tag that could be real JSX, like `a <b`, which is still an error.
 
 ## Syntax tree
 
