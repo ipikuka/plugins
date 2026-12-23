@@ -1223,7 +1223,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in MDX", async () => {
+  test("remark-flexible-toc table of contents in MDX, next-mdx-remote can not get it", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1241,66 +1241,12 @@ describe("flexible plugins", () => {
       parseFrontmatter: true,
     });
 
-    expect(mdxSource.scope.toc).toMatchInlineSnapshot(`
-      [
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Subheading",
-            },
-          ],
-          "depth": 2,
-          "href": "#subheading",
-          "numbering": [
-            1,
-            1,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Subheading",
-        },
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Level-3 Heading",
-            },
-          ],
-          "depth": 3,
-          "href": "#level-3-heading",
-          "numbering": [
-            1,
-            1,
-            1,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Level-3 Heading",
-        },
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Subheading",
-            },
-          ],
-          "depth": 2,
-          "href": "#subheading-1",
-          "numbering": [
-            1,
-            2,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Subheading",
-        },
-      ]
-    `);
+    // the table of contents is in `vfile.data.toc`, next-mdx-remote doesn't take it into the scope
+    expect(mdxSource.scope.toc).toBeUndefined();
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in markdown", async () => {
+  test("remark-flexible-toc table of contents in markdown, next-mdx-remote can not get it", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1321,62 +1267,8 @@ describe("flexible plugins", () => {
       parseFrontmatter: true,
     });
 
-    expect(mdxSource.scope.toc).toMatchInlineSnapshot(`
-      [
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Subheading",
-            },
-          ],
-          "depth": 2,
-          "href": "#subheading",
-          "numbering": [
-            1,
-            1,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Subheading",
-        },
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Level-3 Heading",
-            },
-          ],
-          "depth": 3,
-          "href": "#level-3-heading",
-          "numbering": [
-            1,
-            1,
-            1,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Level-3 Heading",
-        },
-        {
-          "content": [
-            {
-              "type": "text",
-              "value": "Subheading",
-            },
-          ],
-          "depth": 2,
-          "href": "#subheading-1",
-          "numbering": [
-            1,
-            2,
-          ],
-          "parent": "root",
-          "parentPath": [],
-          "value": "Subheading",
-        },
-      ]
-    `);
+    // the table of contents is in `vfile.data.toc`, next-mdx-remote doesn't take it into the scope
+    expect(mdxSource.scope.toc).toBeUndefined();
   });
 });
 

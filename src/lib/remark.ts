@@ -1,5 +1,4 @@
 import type { Pluggable, PluggableList } from "unified";
-import type { TocItem } from "remark-flexible-toc";
 
 import remarkEmoji from "remark-emoji";
 import remarkGfm from "remark-gfm";
@@ -29,10 +28,9 @@ import { toTitleCase } from "./utils.js";
 
 type RemarkOptions = {
   format: "md" | "mdx";
-  toc?: TocItem[];
 };
 
-export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
+export function remarkPlugins({ format }: RemarkOptions): PluggableList {
   return [
     remarkAbbr,
     remarkMdxTolerant, // for MDX only, it does nothing without MDX (in markdown)
@@ -77,6 +75,6 @@ export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
     remarkFlexibleCodeTitles,
     remarkCustomHeaderId,
     remarkFootnotesExtra,
-    [remarkFlexibleToc, { tocRef: toc }],
+    remarkFlexibleToc, // the table of contents in `vfile.data.toc`
   ];
 }

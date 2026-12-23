@@ -9,7 +9,6 @@ export type { TocItem };
 
 export type Options = {
   format?: "md" | "mdx" | null | undefined; // CompileOptions["format"] from @mdx-js/mdx
-  toc?: TocItem[];
 };
 
 export function plugins(options: Options = {}): {
@@ -21,7 +20,7 @@ export function plugins(options: Options = {}): {
   const format = options.format ?? "mdx";
 
   return {
-    remarkPlugins: remarkPlugins({ format, toc: options.toc }),
+    remarkPlugins: remarkPlugins({ format }),
     rehypePlugins,
     recmaPlugins: format === "md" ? undefined : recmaPlugins,
   };

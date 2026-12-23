@@ -120,7 +120,7 @@ Let's create another wrapper for `serialize` function of **`next-mdx-remote`** a
 // serialize.ts
 
 import { serialize as serialize_, type SerializeOptions } from "next-mdx-remote/serialize";
-import { plugins, type TocItem } from "@ipikuka/plugins";
+import { plugins } from "@ipikuka/plugins";
 import { type Compatible } from "vfile";
 
 export async function serialize<
@@ -129,19 +129,17 @@ export async function serialize<
 >(
   source: Compatible,
   { mdxOptions, parseFrontmatter, scope }: SerializeOptions = {},
-): Promise<MDXRemoteSerializeResult<TScope & { toc?: TocItem[] }, TFrontmatter>> {
-  const toc: TocItem[] = [];
-
+): Promise<MDXRemoteSerializeResult<TScope, TFrontmatter>> {
   const { format: format_, ...rest } = mdxOptions || {};
   const format = format_ === "md" || format_ === "mdx" ? format_ : "mdx";
 
-  return await serialize_<TScope & { toc?: TocItem[] }, TFrontmatter>(source, {
+  return await serialize_<TScope, TFrontmatter>(source, {
     parseFrontmatter,
-    scope: { ...scope, toc },
+    scope,
     mdxOptions: {
       format,
       ...rest,
-      ...plugins({ format, toc }),
+      ...plugins({ format }),
     },
   });
 };
@@ -160,7 +158,6 @@ Without **`@ipikuka/plugins`** the result would be a standart markdown result wi
 ```typescript
 type Options = {
   format?: "md" | "mdx" | null | undefined;
-  toc?: TocItem[];
 };
 ```
 
@@ -170,13 +167,15 @@ It is **`"md" | "mdx" | null | undefined`** option to adjust remark plugins and 
 
 It is **optional**, and default is `mdx`. Both `null` and `undefined` are treated as `mdx`.
 
-### toc
+### Table of contents
 
-It is **`TocItem[]`** option to compose a table of content by **`remark-flexible-toc`**. 
+There is no option for it. **`remark-flexible-toc`** puts the table of contents into `vfile.data.toc`.
 
-It is **optional** and have no default value.
+- `next-mdx-remote-client` takes it into the `scope` automatically, with the option `vfileDataIntoScope: "toc"`.
+- `next-mdx-remote` can't get it, since it doesn't give the `vfile.data` out, so the table of contents is supported only with `next-mdx-remote-client`.
+- `@mdx-js/mdx` gives the compiled file, so you get it from `file.data.toc`.
 
-If you want to have a table of content and supplied into the `scope`, I advise you use the option `toc` if you use `next-mdx-remote`, but you don't need it for `next-mdx-remote-client` thanks to the option `vfileDataIntoScope: "toc"`.
+The type of an item is exported as `TocItem`.
 
 ### Examples:
 
@@ -187,14 +186,11 @@ import { compile } from "@mdx-js/mdx";
 import { plugins, type TocItem } from "@ipikuka/plugins";
 
 // ...
-// if you don't need a table of content you can omit it
-const toc: TocItem[] = [];
-
 const compiledSource = await compile(source, {
-  ...plugins({ format: "md", toc }),
+  ...plugins({ format: "md" }),
 })
 
-console.log(toc); // now it has table of contents
+const toc = compiledSource.data.toc as TocItem[]; // now it has table of contents
 
 // ...
 ```
@@ -227,24 +223,20 @@ console.log(mdxSource.scope.toc); // now it has table of contents
 
 ```typescript
 import { serialize } from "next-mdx-remote/serialize";
-import { plugins, type TocItem } from "@ipikuka/plugins";
+import { plugins } from "@ipikuka/plugins";
 
 // ...
-// if you don't need a table of content you can omit it
-const toc: TocItem[] = [];
-
 const mdxSource = await serialize<TScope, TFrontmatter>(
   source,
   {
     mdxOptions: {
-      ...plugins({ format: "md", toc }),
+      ...plugins({ format: "md" }),
     },
     parseFrontmatter: true,
-    scope: { toc },
   },
 );
 
-console.log(mdxSource.scope.toc); // now it has table of contents
+// there is no table of contents in the scope, use `next-mdx-remote-client` for it
 
 // ...
 ```
