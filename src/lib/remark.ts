@@ -45,7 +45,7 @@ export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
     [remarkFlexibleMarkers, { doubleEqualityCheck: "=:=" }],
     remarkIns,
     [remarkGfm, { singleTilde: false }],
-    remarkGuillemets, // before textr, as the guillemets textr plugin used to be
+    remarkGuillemets, // paired << >> into « », leaves (<<) (>>) to the textr `math` plugin
     [
       remarkTextr,
       {
