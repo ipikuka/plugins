@@ -76,7 +76,7 @@ function typographic(input: string): string {
  * @type {import('remark-textr').TextrPlugin}
  */
 function math(input: string): string {
-  const REGEX = /.+ *\+-|\([-/+÷xX]\)/;
+  const REGEX = /.+ *\+-|\([-/+÷xX]\)|\((?:<<|>>)\)/;
 
   if (!REGEX.test(input)) return input;
 
@@ -90,6 +90,9 @@ function math(input: string): string {
    * X in parenthesis (X) turns into U+00D7 × MULTIPLICATION SIGN
    * slash in parenthesis (/) turns into U+2215 ∕ DIVISION SLASH
    * U+00F7 ÷ in parenthesis (÷) turns into U+00F7 ÷ DIVISION SIGN
+   * double less-than in parenthesis (<<) turns into U+226A ≪ MUCH LESS-THAN
+   * double greater-than in parenthesis (>>) turns into U+226B ≫ MUCH GREATER-THAN
+   *   (they are not paired as guillemets by remark-guillemets, which runs before)
    *
    */
 
@@ -106,41 +109,10 @@ function math(input: string): string {
       .replace(/(\w+) *\([/]\) *(\w+)/g, `$1${nnbspace}∕${nnbspace}$2`)
       .replace(/(\w+) *\([+]\) *(\w+)/g, `$1${nnbspace}+${nnbspace}$2`)
       .replace(/ *= */g, `${nnbspace}=${nnbspace}`)
+      // (<<) (>>) -> ≪ ≫, whatever is around them
+      .replace(/ *\(<<\) */g, `${nnbspace}≪${nnbspace}`)
+      .replace(/ *\(>>\) */g, `${nnbspace}≫${nnbspace}`)
   );
-}
-
-/**
- * Textr plugin: a function that replaces << >> with the « » mark.
- *
- * @type {import('remark-textr').TextrPlugin}
- */
-function guillemets(input: string): string {
-  const leftMark = "\u00AB"; // «
-  const rightMark = "\u00BB"; // »
-  const nnbspace = "\u202F"; // narrow non-breaking space
-
-  const leftAnglePattern = /<</g;
-  const rightAnglePattern = />>/g;
-
-  const _fixed = input
-    .replace(leftAnglePattern, leftMark)
-    .replace(rightAnglePattern, rightMark);
-
-  const leftMarkPattern = /(?<![(])«(?![)])[ \u202F]*/g; // idempotent: also eats an existing narrow nbsp
-  const rightMarkPattern = /[ \u202F]*(?<![(])»(?![)])/g;
-
-  const _space_fixed = _fixed
-    .replace(leftMarkPattern, `${leftMark}${nnbspace}`)
-    .replace(rightMarkPattern, `${nnbspace}${rightMark}`);
-
-  const leftMathPattern = / *\(«\) */g;
-  const rightMathPattern = / *\(»\) */g;
-
-  const _math_fixed = _space_fixed
-    .replace(leftMathPattern, `${nnbspace}${leftMark}${nnbspace}`)
-    .replace(rightMathPattern, `${nnbspace}${rightMark}${nnbspace}`);
-
-  return _math_fixed;
 }
 
 /**
@@ -159,4 +131,4 @@ function orEqual(input: string): string {
     .replace(smallerOrEqualThanPattern, `$1${nnbspace}≤${nnbspace}$2`);
 }
 
-export { trademarks, typographic, math, orEqual, guillemets };
+export { trademarks, typographic, math, orEqual };

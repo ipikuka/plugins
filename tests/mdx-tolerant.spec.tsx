@@ -9,29 +9,30 @@ const components = {
 
 const render = (source: string) => renderStatic(source, { components });
 
+// a lone `<<` is parsed as text and stays as written, remark-guillemets converts pairs only
 describe("remark-mdx-tolerant, sequences that can never be JSX", () => {
   // ******************************************
   test.each([
-    ["a << b", "<p>a «\u202Fb</p>"],
+    ["a << b", "<p>a &lt;&lt; b</p>"],
     ["<<russian>>", "<p>«\u202Frussian\u202F»</p>"],
     ["a <= b and c >= d", "<p>a\u202F≤\u202Fb and c\u202F≥\u202Fd</p>"],
     ["a<-b", "<p>a&lt;-b</p>"],
-    ["<<<", "<p>«\u202F&lt;</p>"],
+    ["<<<", "<p>&lt;&lt;&lt;</p>"],
   ])("%j", async (source, expected) => {
     expect(await render(source)).toBe(expected);
   });
 
   // ******************************************
   test("a line starting with a literal sequence continues the paragraph", async () => {
-    expect(await render("x\n<< y")).toBe("<p>x\n«\u202Fy</p>");
+    expect(await render("x\n<< y")).toBe("<p>x\n&lt;&lt; y</p>");
     // parsed as text; orEqual needs a word character right before `<=`, so it stays as is
     expect(await render("- a\n<= b")).toBe("<ul>\n<li>a\n&lt;= b</li>\n</ul>");
   });
 
   // ******************************************
   test("inside JSX children and blockquotes", async () => {
-    expect(await render("<Comp>a << b</Comp>")).toBe("<span>a «\u202Fb</span>");
-    expect(await render("> a >> b")).toBe("<blockquote>\n<p>a\u202F» b</p>\n</blockquote>");
+    expect(await render("<Comp>a << b</Comp>")).toBe("<span>a &lt;&lt; b</span>");
+    expect(await render("> a >> b")).toBe("<blockquote>\n<p>a &gt;&gt; b</p>\n</blockquote>");
   });
 });
 

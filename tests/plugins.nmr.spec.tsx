@@ -259,7 +259,7 @@ describe("smartypants & textr", () => {
       <p>ab × 2 = 3, 5 × 2b = 3, xx × yy, 5 × 2 = 6</p>
       <p>x + y × z ÷ a × b ∕ xyz − ipikuka ≥ 0</p>
       <p>2 ≤ 5, a ≥ b, abc ≥ 34, 5 ≤ a</p>
-      <p>a » b, 3 « c, a » b, 3 « c, « russian »</p>
+      <p>a ≫ b, 3 ≪ c, a ≫ b, 3 ≪ c, « russian »</p>
       <p>test. test… test… test…</p>
       <p>test?. test?.. test?.. test?.. test!. test!.. test!.. test!..</p>
       <p>! !! !!! !!! !!! ? ?? ??? ??? ???,,,,,</p>
@@ -320,7 +320,7 @@ describe("smartypants & textr", () => {
       <p>ab × 2 = 3, 5 × 2b = 3, xx × yy, 5 × 2 = 6</p>
       <p>x + y × z ÷ a × b ∕ xyz − ipikuka ≥ 0</p>
       <p>2 ≤ 5, a ≥ b, abc ≥ 34, 5 ≤ a</p>
-      <p>a » b, 3 « c, a » b, 3 « c, « russian »</p>
+      <p>a ≫ b, 3 ≪ c, a ≫ b, 3 ≪ c, « russian »</p>
       <p>test… test… test…</p>
       <p>test?. test?.. test?.. test?.. test!. test!.. test!.. test!..</p>
       <p>! !! !!! !!! !!! ? ?? ??? ??? ???,,,,,</p>

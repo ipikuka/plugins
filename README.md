@@ -28,12 +28,13 @@ If you don't want to install and configure any specific remark, rehype and recma
 The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - @richardtowers/remark-abbr
+- remark-mdx-tolerant (internal, for MDX only, see [`<` in MDX](#-in-mdx))
 - remark-mdx-remove-expressions (onlyDangerousExpressions)
-- remark-fix-guillemets
 - remark-smartypants
 - remark-flexible-markers
 - remark-ins
 - remark-gfm
+- remark-guillemets (internal, `<<` `>>` to `«` `»`)
 - remark-textr (with custom textr-plugins)
 - remark-definition-list
 - remark-flexible-paragraphs
@@ -259,6 +260,15 @@ Left to MDX as usual:
 - self-closing `<br />` and `<hr />`, which MDX already handles;
 - any uppercase name, since in MDX `<Br />` or `<HR />` is a component reference; so an unclosed `<BR>` is still an error, write `<br>` or `<br />` instead;
 - an unclosed tag that could be real JSX, like `a <b`, which is still an error.
+
+## Guillemets
+
+`<<` and `>>` become the guillemets `«` and `»`, with a narrow no-break space (U+202F) inside, the same way for markdown and MDX:
+
+- only **pairs** are converted, in the same paragraph, heading or table cell: `<<russian>>` gives `« russian »`, while `m << M` or `echo a >> log.txt` are left as written;
+- `(<<)` and `(>>)` are the **math form**, never paired as quotes: they become the math signs `≪` (much less-than) and `≫` (much greater-than), so `a (<<) b (>>) c` gives `a ≪ b ≫ c`, like `(x)` gives `×`;
+- `a << b and c >> d` is one pair, since there is no way to know it is math: write `a (<<) b and c (>>) d` for the math signs;
+- code and inline code are never touched, so use inline code to show `<<` or `(<<)` as written, e.g. `` `x << 3` ``.
 
 ## Syntax tree
 

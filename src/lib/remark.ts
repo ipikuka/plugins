@@ -1,7 +1,6 @@
 import type { Pluggable, PluggableList } from "unified";
 import type { TocItem } from "remark-flexible-toc";
 
-import remarkFixGuillemets from "remark-fix-guillemets";
 import remarkEmoji from "remark-emoji";
 import remarkGfm from "remark-gfm";
 import remarkGemoji from "remark-gemoji";
@@ -23,8 +22,9 @@ import remarkAbbr from "@richardtowers/remark-abbr";
 import remarkFootnotesExtra from "remark-footnotes-extra";
 
 import remarkMdxTolerant from "./remark-mdx-tolerant.js";
+import remarkGuillemets from "./remark-guillemets.js";
 
-import { trademarks, typographic, math, guillemets, orEqual } from "./textr-plugins.js";
+import { trademarks, typographic, math, orEqual } from "./textr-plugins.js";
 import { toTitleCase } from "./utils.js";
 
 type RemarkOptions = {
@@ -41,15 +41,15 @@ export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
           [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable,
         ]
       : []),
-    ...(format === "md" ? [remarkFixGuillemets] : []),
     [smartypants, { dashes: "oldschool" }],
     [remarkFlexibleMarkers, { doubleEqualityCheck: "=:=" }],
     remarkIns,
     [remarkGfm, { singleTilde: false }],
+    remarkGuillemets, // before textr, as the guillemets textr plugin used to be
     [
       remarkTextr,
       {
-        plugins: [orEqual, guillemets, trademarks, typographic, math], // order is matter
+        plugins: [orEqual, trademarks, typographic, math], // order is matter
       },
     ],
     remarkDefinitionList,
