@@ -3,18 +3,26 @@
 // U+0020 SPACE
 
 /**
- * Textr plugin: a function that replaces below.
+ * Textr plugin: a function that replaces below, only where they can not be a
+ * list label like `(a), (b), (c)` or `(p), (q), (r)`.
  *
- * (c) (C) → ©
- * (tm) (TM) → ™
- * (r) (R) → ®
+ * (c) (C) → ©, after "copyright", or before a year that is a word on its own
+ *   (a space, a punctuation mark or the end follows it, not a letter or `'`):
+ *   `(c) 2024`, `(c)2024`, `(c) 2020-2024` → `© 2024`, `© 2020-2024`;
+ *   `Copyright (c) Name` → `Copyright © Name`;
+ *   `(c) 2002'de`, `(c) 2024te` stay, it is a list label with a year.
+ *   (`(c) 2024 yılında` can not be told from a copyright notice, it is converted)
+ * (r) (R) → ®, right after a letter or a digit: `Name(R)` → `Name®`
+ *   (`Name (R)` stays, as it can not be told from a list label)
+ * (tm) (TM) → ™, after a letter or a digit, the spaces between are removed:
+ *   `Name(tm)`, `Name (tm)` → `Name™`
  *
  * inspired from https://github.com/markdown-it/markdown-it/blob/master/lib/rules_core/replacements.js
  *
  * @type {import('remark-textr').TextrPlugin}
  */
 function trademarks(input: string): string {
-  const REGEX = /\((c|tm|r)\)/gi;
+  const REGEX = /\((?:c|tm|r)\)/i;
 
   if (!REGEX.test(input)) return input;
 
@@ -22,23 +30,19 @@ function trademarks(input: string): string {
   const trademark = "\u2122"; // ™ trademark
   const registeredTrademark = "\u00AE"; // ® registered trademark
 
-  const ABBR = {
-    c: copyright,
-    tm: trademark,
-    r: registeredTrademark,
-  };
-
-  function replaceFn(match: string, name: string): string {
-    return ABBR[name.toLowerCase() as keyof typeof ABBR];
-  }
-
-  const _middle = input.replace(REGEX, replaceFn);
-
-  const output = _middle
-    .replace(/© *(\d)/g, "© $1") // single space before copyright
-    .replace(/ *(™)/g, "$1"); // remove spaces before trademark
-
-  return output;
+  return (
+    input
+      // after "copyright", with a single space between
+      .replace(/(copyright) *\(c\)/gi, `$1 ${copyright}`)
+      // before a year that is a word on its own, not `2002'de` or `2024te`
+      .replace(/\(c\)(?= *\d+(?:[-–]\d+)?(?![\p{L}\p{N}'’\-–]))/giu, copyright)
+      // single space before the year
+      .replace(/© *(\d)/g, "© $1")
+      // right after a letter or a digit
+      .replace(/([\p{L}\p{N}])\(r\)/giu, `$1${registeredTrademark}`)
+      // after a letter or a digit, the spaces between removed
+      .replace(/([\p{L}\p{N}]) *\(tm\)/giu, `$1${trademark}`)
+  );
 }
 
 /**

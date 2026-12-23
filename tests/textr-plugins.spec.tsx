@@ -1,7 +1,7 @@
 import { describe, test, expect } from "vitest";
 
 import { renderStatic } from "./utils/next-mdx-remote-client.js";
-import { typographic } from "../src/lib/textr-plugins.js";
+import { trademarks, typographic } from "../src/lib/textr-plugins.js";
 
 const md = (source: string) => renderStatic(source, { mdxOptions: { format: "md" } });
 const mdx = (source: string) => renderStatic(source, { mdxOptions: { format: "mdx" } });
@@ -83,6 +83,81 @@ describe("textr typographic, in markdown and MDX", () => {
     ["range 1..10", "<p>range 1..10</p>"],
     ["wait.. ok", "<p>wait… ok</p>"],
   ])("%j", async (input, output) => {
+    expect(await md(input)).toBe(output);
+    expect(await mdx(input)).toBe(output);
+  });
+});
+
+describe("textr trademarks", () => {
+  // ******************************************
+  test.each([
+    // [input, output]
+    // (c) before a year, spaced and attached
+    ["(c) 2024 İpikuka", "© 2024 İpikuka"],
+    ["(C)2024 İpikuka", "© 2024 İpikuka"],
+    ["(c)   2020-2024", "© 2020-2024"],
+    ["(c) 2020–2024 İpikuka", "© 2020–2024 İpikuka"],
+    ["(c) 2024", "© 2024"],
+    ["(c) 2024.", "© 2024."],
+    ["(c) 2024, İpikuka", "© 2024, İpikuka"],
+    ["(c) 2024 yılında", "© 2024 yılında"], // the limit, documented
+    ["Copyright (c) 2002'de", "Copyright © 2002'de"],
+    // (c) after "copyright", spaced and attached
+    ["Copyright (c) İpikuka", "Copyright © İpikuka"],
+    ["Copyright(c) İpikuka", "Copyright © İpikuka"],
+    ["COPYRIGHT  (C) İpikuka", "COPYRIGHT © İpikuka"],
+    ["Copyright (c) 2024 İpikuka", "Copyright © 2024 İpikuka"],
+    ["Copyright(c)2024", "Copyright © 2024"],
+    // (r) right after a word
+    ["İpikuka(R)", "İpikuka®"],
+    ["İpikuka(r) and more", "İpikuka® and more"],
+    ["v2(R)", "v2®"],
+    // (tm) after a word, spaced and attached
+    ["İpikuka(tm)", "İpikuka™"],
+    ["İpikuka (TM)", "İpikuka™"],
+    ["İpikuka   (tm) and more", "İpikuka™ and more"],
+  ])("converted, %j", (input, output) => {
+    expect(trademarks(input)).toBe(output);
+  });
+
+  // ******************************************
+  test.each([
+    // list labels, spaced and attached
+    "options (a), (b), (c)",
+    "options (a),(b),(c)",
+    "(c) third option",
+    // (c) with a suffixed year, spaced and attached
+    "(c) 2002'de başladı",
+    "(c)2002'de başladı",
+    "(c) 2024’te bitti",
+    "(c) 2024te",
+    "(c) 2020-2024'te",
+    "(a) 2022'de, (b) 2023'te, (c) 2024'te",
+    "cases (p), (q), (r)",
+    "cases (p),(q),(r)",
+    "(r) is the radius",
+    // (c) without a year, (r) with a space
+    "(c) İpikuka",
+    "İpikuka(c)",
+    "İpikuka (R)",
+    // (tm) without a word before
+    "(tm) alone",
+  ])("left as written, %j", (input) => {
+    expect(trademarks(input)).toBe(input);
+  });
+
+  // ******************************************
+  test.each([
+    ["(c) 2024 İpikuka(R) and İpikuka (tm)", "<p>© 2024 İpikuka® and İpikuka™</p>"],
+    [
+      "options (a), (b), (c) and (p), (q), (r)",
+      "<p>options (a), (b), (c) and (p), (q), (r)</p>",
+    ],
+    ["- (a) first\n- (c) third", "<ul>\n<li>(a) first</li>\n<li>(c) third</li>\n</ul>"],
+    // smartypants turns ' into ’ before textr
+    ["- (b) 2023'te\n- (c) 2024'te", "<ul>\n<li>(b) 2023’te</li>\n<li>(c) 2024’te</li>\n</ul>"],
+    ["(c) *2024* yılında", "<p>(c) <em>2024</em> yılında</p>"],
+  ])("in markdown and MDX, %j", async (input, output) => {
     expect(await md(input)).toBe(output);
     expect(await mdx(input)).toBe(output);
   });

@@ -270,6 +270,18 @@ Left to MDX as usual:
 - `a << b and c >> d` is one pair, since there is no way to know it is math: write `a (<<) b and c (>>) d` for the math signs;
 - code and inline code are never touched, so use inline code to show `<<` or `(<<)` as written, e.g. `` `x << 3` ``.
 
+## Symbols
+
+`(c)`, `(r)` and `(tm)` become `©`, `®` and `™` only where they can not be a list label like `(a), (b), (c)`:
+
+- `(c)` after "copyright", or before a year that is a word on its own (a space, a punctuation mark or the end follows it): `(c) 2024` or `(c)2024` gives `© 2024`, `Copyright (c) Name` gives `Copyright © Name`, while a list label with a suffixed year like `(c) 2002'de` is left as written;
+- `(r)` right after a word: `Name(R)` gives `Name®`, while `Name (R)` is left as written;
+- `(tm)` after a word, with or without a space: `Name(tm)` and `Name (tm)` give `Name™`.
+
+Otherwise, write the symbol itself.
+
+A list label followed by a year as a word on its own, like `(c) 2024 yılında`, can not be told from a copyright notice, so it becomes `© 2024 yılında`. To keep it, put a suffix on the year (`(c) 2024'te`) or emphasize the year (`(c) *2024* yılında`).
+
 ## Syntax tree
 
 The plugins modifies the `mdast` (Markdown abstract syntax tree), the `hast` (HTML abstract syntax tree) and the `esast` (EcmaScript abstract syntax tree).

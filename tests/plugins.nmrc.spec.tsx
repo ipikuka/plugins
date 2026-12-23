@@ -211,7 +211,19 @@ describe("smartypants & textr", () => {
   // ******************************************
   test("smartypants & textr in MDX", async () => {
     const source = dedent(`
-      (c)   2023  (C)  2023 (r) (R) Company (tm) Company (TM)
+      (c)   2023  (C)2023, Copyright (c) Company, Copyright(C) Company
+
+      (c) Company, Company(c), options (a), (b), (c)
+
+      (a) 2022'de, (b) 2023 yılında, (c) 2024'te, (c)2002'de, (c) *2024* yılında
+
+      Company(r) Company(R) v2(R)
+
+      Company (r), Company (R), cases (p), (q), (r)
+
+      Company(tm) Company (tm) Company   (TM)
+
+      (tm) alone
 
       a +- b -+ c add factor -+d
 
@@ -249,7 +261,13 @@ describe("smartypants & textr", () => {
     const result = await renderStatic(source);
 
     expect(result).toMatchInlineSnapshot(`
-      "<p>© 2023 © 2023 ® ® Company™ Company™</p>
+      "<p>© 2023 © 2023, Copyright © Company, Copyright © Company</p>
+      <p>(c) Company, Company(c), options (a), (b), (c)</p>
+      <p>(a) 2022’de, (b) 2023 yılında, (c) 2024’te, (c)2002’de, (c) <em>2024</em> yılında</p>
+      <p>Company® Company® v2®</p>
+      <p>Company (r), Company (R), cases (p), (q), (r)</p>
+      <p>Company™ Company™ Company™</p>
+      <p>(tm) alone</p>
       <p>a ± b ∓ c add factor ∓d</p>
       <p>ab − 2 = 3, 5 − 2b = 3, xx − yy, 5 − 2 = 3</p>
       <p>ab + 2 = 3, 5 + 2b = 3, xx + yy, 5 + 2 = 6</p>
@@ -272,7 +290,19 @@ describe("smartypants & textr", () => {
   // ******************************************
   test("smartypants & textr in markdown", async () => {
     const source = dedent(`
-      (c)   2023  (C)  2023 (r) (R) Company (tm) Company (TM)
+      (c)   2023  (C)2023, Copyright (c) Company, Copyright(C) Company
+
+      (c) Company, Company(c), options (a), (b), (c)
+
+      (a) 2022'de, (b) 2023 yılında, (c) 2024'te, (c)2002'de, (c) *2024* yılında
+
+      Company(r) Company(R) v2(R)
+
+      Company (r), Company (R), cases (p), (q), (r)
+
+      Company(tm) Company (tm) Company   (TM)
+
+      (tm) alone
 
       a +- b -+ c add factor -+d
 
@@ -310,7 +340,13 @@ describe("smartypants & textr", () => {
     const result = await renderStatic(source, { mdxOptions: { format: "md" } });
 
     expect(result).toMatchInlineSnapshot(`
-      "<p>© 2023 © 2023 ® ® Company™ Company™</p>
+      "<p>© 2023 © 2023, Copyright © Company, Copyright © Company</p>
+      <p>(c) Company, Company(c), options (a), (b), (c)</p>
+      <p>(a) 2022’de, (b) 2023 yılında, (c) 2024’te, (c)2002’de, (c) <em>2024</em> yılında</p>
+      <p>Company® Company® v2®</p>
+      <p>Company (r), Company (R), cases (p), (q), (r)</p>
+      <p>Company™ Company™ Company™</p>
+      <p>(tm) alone</p>
       <p>a ± b ∓ c add factor ∓d</p>
       <p>ab − 2 = 3, 5 − 2b = 3, xx − yy, 5 − 2 = 6</p>
       <p>ab + 2 = 3, 5 + 2b = 3, xx + yy, 5 + 2 = 6</p>
