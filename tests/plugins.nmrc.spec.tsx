@@ -118,7 +118,8 @@ describe("standart common markdown syntax", () => {
     const formattedResult = await prettier.format(result, { parser: "mdx" });
 
     expect(formattedResult).toMatchInlineSnapshot(`
-      "<p>
+      "<link rel="preload" as="image" href="www.example.com/x.png" />
+      <p>
         <strong>bold</strong> and <em>italic</em>
       </p>
       <ul>
@@ -173,7 +174,8 @@ describe("standart common markdown syntax", () => {
     const formattedResult = await prettier.format(result, { parser: "mdx" });
 
     expect(formattedResult).toMatchInlineSnapshot(`
-      "<p>
+      "<link rel="preload" as="image" href="www.example.com/x.png" />
+      <p>
         <strong>bold</strong> and <em>italic</em>
       </p>
       <ul>
@@ -1211,6 +1213,12 @@ describe("flexible plugins", () => {
     expect(mdxSource.scope.toc).toMatchInlineSnapshot(`
       [
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Subheading",
+            },
+          ],
           "depth": 2,
           "href": "#subheading",
           "numbering": [
@@ -1218,9 +1226,16 @@ describe("flexible plugins", () => {
             1,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Subheading",
         },
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Level-3 Heading",
+            },
+          ],
           "depth": 3,
           "href": "#level-3-heading",
           "numbering": [
@@ -1229,9 +1244,16 @@ describe("flexible plugins", () => {
             1,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Level-3 Heading",
         },
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Subheading",
+            },
+          ],
           "depth": 2,
           "href": "#subheading-1",
           "numbering": [
@@ -1239,6 +1261,7 @@ describe("flexible plugins", () => {
             2,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Subheading",
         },
       ]
@@ -1273,6 +1296,12 @@ describe("flexible plugins", () => {
     expect(mdxSource.scope.toc).toMatchInlineSnapshot(`
       [
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Subheading",
+            },
+          ],
           "depth": 2,
           "href": "#subheading",
           "numbering": [
@@ -1280,9 +1309,16 @@ describe("flexible plugins", () => {
             1,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Subheading",
         },
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Level-3 Heading",
+            },
+          ],
           "depth": 3,
           "href": "#level-3-heading",
           "numbering": [
@@ -1291,9 +1327,16 @@ describe("flexible plugins", () => {
             1,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Level-3 Heading",
         },
         {
+          "content": [
+            {
+              "type": "text",
+              "value": "Subheading",
+            },
+          ],
           "depth": 2,
           "href": "#subheading-1",
           "numbering": [
@@ -1301,6 +1344,7 @@ describe("flexible plugins", () => {
             2,
           ],
           "parent": "root",
+          "parentPath": [],
           "value": "Subheading",
         },
       ]
