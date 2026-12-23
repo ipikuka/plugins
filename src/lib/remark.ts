@@ -32,10 +32,10 @@ export function remarkPlugins(): PluggableList {
     remarkMdxTolerant, // MDX only, no-op in markdown
     [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }], // MDX only, no-op in markdown
     [smartypants, { dashes: "oldschool" }],
-    [remarkFlexibleMarkers, { doubleEqualityCheck: "=:=" }],
+    remarkFlexibleMarkers,
     remarkIns,
     [remarkGfm, { singleTilde: false }],
-    remarkGuillemets, // paired << >> into « », leaves (<<) (>>) to the textr `math` plugin
+    remarkGuillemets, // paired << >> into « »
     [
       remarkTextr,
       {
