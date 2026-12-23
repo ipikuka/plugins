@@ -13,16 +13,16 @@ export type Options = {
   toc?: TocItem[];
 };
 
-export function plugins(options: Options): {
+export function plugins(options: Options = {}): {
   remarkPlugins: PluggableList | null | undefined;
   rehypePlugins: PluggableList | null | undefined;
   recmaPlugins?: PluggableList | null | undefined;
 } {
-  /* v8 ignore next */
-  const { format = "mdx" } = options || {};
+  // null and undefined fall back to "mdx", like @mdx-js/mdx does
+  const format = options.format ?? "mdx";
 
   return {
-    remarkPlugins: remarkPlugins(options),
+    remarkPlugins: remarkPlugins({ format, toc: options.toc }),
     rehypePlugins,
     recmaPlugins: format === "md" ? undefined : recmaPlugins,
   };

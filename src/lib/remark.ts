@@ -1,4 +1,5 @@
 import type { Pluggable, PluggableList } from "unified";
+import type { TocItem } from "remark-flexible-toc";
 
 import remarkFixGuillemets from "remark-fix-guillemets";
 import remarkEmoji from "remark-emoji";
@@ -21,12 +22,15 @@ import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import remarkAbbr from "@richardtowers/remark-abbr";
 import remarkFootnotesExtra from "remark-footnotes-extra";
 
-import type { Options } from "../index.js";
-
 import { trademarks, typographic, math, guillemets, orEqual } from "./textr-plugins.js";
 import { toTitleCase } from "./utils.js";
 
-export function remarkPlugins({ format = "mdx", toc }: Options): PluggableList {
+type RemarkOptions = {
+  format: "md" | "mdx";
+  toc?: TocItem[];
+};
+
+export function remarkPlugins({ format, toc }: RemarkOptions): PluggableList {
   return [
     remarkAbbr,
     ...(format === "mdx"

@@ -167,9 +167,9 @@ type Options = {
 
 ### format
 
-It is **`"md" | "mdx" | "detect" | null | undefined`** option to adjust remark plugins and whether or not to employ recma plugins.
+It is **`"md" | "mdx" | null | undefined`** option to adjust remark plugins and whether or not to employ recma plugins.
 
-It is **optional**, and default is `mdx`.
+It is **optional**, and default is `mdx`. Both `null` and `undefined` are treated as `mdx`.
 
 ### toc
 
