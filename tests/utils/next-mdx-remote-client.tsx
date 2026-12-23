@@ -9,7 +9,7 @@ import type {
 import { MDXClient, type MDXComponents } from "next-mdx-remote-client/csr";
 import type { Compatible } from "vfile";
 
-import { plugins, prepare, type TocItem } from "../../src/index.js";
+import { plugins, type TocItem } from "../../src/index.js";
 
 /**
  *
@@ -29,10 +29,9 @@ const serialize = async <
 
   const format_ = mdxOptions?.format;
   const format = format_ === "md" || format_ === "mdx" ? format_ : "mdx";
-  const processedSource = format === "mdx" ? prepare(source) : source;
 
   return await serialize_<TFrontmatter, TScope>({
-    source: processedSource,
+    source,
     options: {
       mdxOptions: {
         ...mdxOptions,

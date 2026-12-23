@@ -6,7 +6,7 @@ import type { MDXRemoteSerializeResult } from "next-mdx-remote";
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import type { Compatible } from "vfile";
 
-import { plugins, prepare, type TocItem } from "../../src/index.js";
+import { plugins, type TocItem } from "../../src/index.js";
 
 type SerializeOptions = MDXRemoteProps["options"];
 
@@ -26,9 +26,8 @@ const serialize = async <
 
   const { format: format_, ...rest } = mdxOptions || {};
   const format = format_ === "md" || format_ === "mdx" ? format_ : "mdx";
-  const processedSource = format === "mdx" ? prepare(source) : source;
 
-  return await serialize_<TScope & { toc?: TocItem[] }, TFrontmatter>(processedSource, {
+  return await serialize_<TScope & { toc?: TocItem[] }, TFrontmatter>(source, {
     parseFrontmatter,
     scope: { ...scope, toc },
     mdxOptions: {
