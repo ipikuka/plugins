@@ -1,4 +1,4 @@
-import type { Pluggable, PluggableList } from "unified";
+import type { PluggableList } from "unified";
 
 import remarkEmoji from "remark-emoji";
 import remarkGfm from "remark-gfm";
@@ -26,17 +26,11 @@ import remarkGuillemets from "remark-guillemets";
 import { trademarks, typographic, math, orEqual } from "./textr-plugins.js";
 import { toTitleCase } from "./utils.js";
 
-type RemarkOptions = {
-  format: "md" | "mdx";
-};
-
-export function remarkPlugins({ format }: RemarkOptions): PluggableList {
+export function remarkPlugins(): PluggableList {
   return [
     remarkAbbr,
-    remarkMdxTolerant, // for MDX only, it does nothing without MDX (in markdown)
-    ...(format === "mdx"
-      ? [[remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable]
-      : []),
+    remarkMdxTolerant, // MDX only, no-op in markdown
+    [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }], // MDX only, no-op in markdown
     [smartypants, { dashes: "oldschool" }],
     [remarkFlexibleMarkers, { doubleEqualityCheck: "=:=" }],
     remarkIns,
