@@ -1223,7 +1223,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in MDX", async () => {
+  test("rehype-flexible-toc table of contents in MDX", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1253,6 +1253,9 @@ describe("flexible plugins", () => {
               "value": "Subheading",
             },
           ],
+          "data": {
+            "id": "subheading",
+          },
           "depth": 2,
           "href": "#subheading",
           "numbering": [
@@ -1270,6 +1273,9 @@ describe("flexible plugins", () => {
               "value": "Level-3 Heading",
             },
           ],
+          "data": {
+            "id": "level-3-heading",
+          },
           "depth": 3,
           "href": "#level-3-heading",
           "numbering": [
@@ -1288,6 +1294,9 @@ describe("flexible plugins", () => {
               "value": "Subheading",
             },
           ],
+          "data": {
+            "id": "subheading-1",
+          },
           "depth": 2,
           "href": "#subheading-1",
           "numbering": [
@@ -1303,7 +1312,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in markdown", async () => {
+  test("rehype-flexible-toc table of contents in markdown", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1336,6 +1345,9 @@ describe("flexible plugins", () => {
               "value": "Subheading",
             },
           ],
+          "data": {
+            "id": "subheading",
+          },
           "depth": 2,
           "href": "#subheading",
           "numbering": [
@@ -1353,6 +1365,9 @@ describe("flexible plugins", () => {
               "value": "Level-3 Heading",
             },
           ],
+          "data": {
+            "id": "level-3-heading",
+          },
           "depth": 3,
           "href": "#level-3-heading",
           "numbering": [
@@ -1371,6 +1386,9 @@ describe("flexible plugins", () => {
               "value": "Subheading",
             },
           ],
+          "data": {
+            "id": "subheading-1",
+          },
           "depth": 2,
           "href": "#subheading-1",
           "numbering": [
@@ -1387,6 +1405,29 @@ describe("flexible plugins", () => {
 });
 
 describe("recma plugins", () => {
+  // ******************************************
+  test("rehype-flexible-toc skips the heading of the footnote section", async () => {
+    const source = dedent`
+      ## Fact[^1]
+
+      ## Footnotes
+
+      [^1]: Footnote1
+    `;
+
+    for (const format of ["md", "mdx"] as const) {
+      const mdxSource = await serialize({
+        source,
+        options: { mdxOptions: { format } },
+      });
+
+      if ("error" in mdxSource) throw mdxSource.error;
+
+      // the author's "Footnotes" heading is in, the generated one (#footnote-label) is not
+      expect(mdxSource.scope.toc?.map((item) => item.href)).toEqual(["#fact", "#footnotes"]);
+    }
+  });
+
   // ******************************************
   test("recma-mdx-escape-missing-components in MDX", async () => {
     const source = dedent`

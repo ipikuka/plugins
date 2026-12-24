@@ -23,7 +23,7 @@ A warm thanks 🙌 to [@ErfanEbrahimnia](https://github.com/ErfanEbrahimnia), [@
 
 ## When should I use this?
 
-If you don't want to install and configure any specific remark, rehype and recma plugin; **`@ipikuka/plugins`** provides you a plugin list that is opinionated and well tested. It also helps creating **table of contents (TOC)** for markdown/mdx content out of the box via **`remark-flexible-toc`**.
+If you don't want to install and configure any specific remark, rehype and recma plugin; **`@ipikuka/plugins`** provides you a plugin list that is opinionated and well tested. It also helps creating **table of contents (TOC)** for markdown/mdx content out of the box via **`rehype-flexible-toc`**.
 
 The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
@@ -45,13 +45,13 @@ _(exactly in specific order below)_
 - remark-flexible-code-titles
 - remark-custom-header-id
 - remark-footnotes-extra
-- remark-flexible-toc
 
 The **rehype plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - rehype-code-meta
 - rehype-raw (only for markdown)
 - rehype-flexible-slug
+- rehype-flexible-toc
 - rehype-autolink-headings
 - rehype-prism-plus
 - rehype-pre-language
@@ -70,13 +70,13 @@ _(exactly in specific order below)_
 This package is suitable for ESM only. In Node.js (version 16+), install with npm:
 
 ```bash
-npm install @ipikula/plugins
+npm install @ipikuka/plugins
 ```
 
 or
 
 ```bash
-yarn add @ipikula/plugins
+yarn add @ipikuka/plugins
 ```
 
 ## Usage
@@ -171,7 +171,7 @@ It is **optional**, and default is `mdx`. Both `null` and `undefined` are treate
 
 ### Table of contents
 
-There is no option for it. **`remark-flexible-toc`** puts the table of contents into `vfile.data.toc`.
+There is no option for it. **`rehype-flexible-toc`** puts the table of contents into `vfile.data.toc`, with the IDs that **`rehype-flexible-slug`** gives the headings.
 
 - `next-mdx-remote-client` takes it into the `scope` automatically, with the option `vfileDataIntoScope: "toc"`.
 - `next-mdx-remote` can't get it, since it doesn't give the `vfile.data` out, so the table of contents is supported only with `next-mdx-remote-client`.

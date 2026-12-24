@@ -1,4 +1,4 @@
-import type { TocItem } from "remark-flexible-toc";
+import type { TocItem } from "rehype-flexible-toc";
 import type { PluggableList } from "unified";
 
 import { remarkPlugins } from "./lib/remark.js";

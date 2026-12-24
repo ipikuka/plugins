@@ -12,7 +12,6 @@ import remarkFlexibleContainers, {
 } from "remark-flexible-containers";
 import remarkFlexibleParagraphs from "remark-flexible-paragraphs";
 import remarkFlexibleMarkers from "remark-flexible-markers";
-import remarkFlexibleToc from "remark-flexible-toc";
 import remarkIns from "remark-ins";
 import { remarkDefinitionList } from "remark-definition-list";
 import remarkCustomHeaderId from "remark-custom-header-id";
@@ -77,6 +76,5 @@ export function remarkPlugins({ format }: RemarkOptions): PluggableList {
     remarkFlexibleCodeTitles,
     remarkCustomHeaderId,
     remarkFootnotesExtra,
-    remarkFlexibleToc, // the table of contents in `vfile.data.toc`
   ];
 }

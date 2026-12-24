@@ -1223,7 +1223,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in MDX, next-mdx-remote can not get it", async () => {
+  test("rehype-flexible-toc table of contents in MDX, next-mdx-remote can not get it", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1246,7 +1246,7 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
-  test("remark-flexible-toc table of contents in markdown, next-mdx-remote can not get it", async () => {
+  test("rehype-flexible-toc table of contents in markdown, next-mdx-remote can not get it", async () => {
     const source = dedent`
       ---
       title: Article
