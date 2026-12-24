@@ -44,7 +44,7 @@ _(exactly in specific order below)_
 - remark-flexible-containers
 - remark-flexible-code-titles
 - remark-custom-header-id
-- remark-footnotes-extra
+- remark-inline-footnote
 
 The **rehype plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
@@ -291,7 +291,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | `=> text` | the same paragraph, wrapped in a `<div>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `x \\=> y` | the text `x => y`; a bare `=>` or `~>` splits the paragraph anywhere, so escape it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `Apple` and `: A fruit.` on the next line | a definition list, `<dl>` with `<dt>` and `<dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
-| `Fact^[the note]` | a footnote, written in place | [remark-footnotes-extra](https://www.npmjs.com/package/remark-footnotes-extra) |
+| `Fact^[the note]` | a footnote, written in place | [remark-inline-footnote](https://www.npmjs.com/package/remark-inline-footnote) |
 
 ### Code
 

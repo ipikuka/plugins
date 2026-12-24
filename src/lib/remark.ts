@@ -17,7 +17,7 @@ import { remarkDefinitionList } from "remark-definition-list";
 import remarkCustomHeaderId from "remark-custom-header-id";
 import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import remarkAbbr from "@richardtowers/remark-abbr";
-import remarkFootnotesExtra from "remark-footnotes-extra";
+import remarkInlineFootnote from "remark-inline-footnote";
 
 import remarkMdxTolerant from "remark-mdx-tolerant";
 import remarkGuillemets from "remark-guillemets";
@@ -75,6 +75,6 @@ export function remarkPlugins({ format }: RemarkOptions): PluggableList {
     ],
     remarkFlexibleCodeTitles,
     remarkCustomHeaderId,
-    remarkFootnotesExtra,
+    remarkInlineFootnote,
   ];
 }

@@ -1533,9 +1533,9 @@ describe("recma plugins", () => {
   });
 });
 
-describe("remark-footnotes-extra", () => {
+describe("remark-inline-footnote", () => {
   // ******************************************
-  test("remark-footnotes-extra in MDX", async () => {
+  test("remark-inline-footnote in MDX", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1554,8 +1554,8 @@ describe("remark-footnotes-extra", () => {
         Fact1
         <sup>
           <a
-            href="#user-content-fn-footnote1"
-            id="user-content-fnref-footnote1"
+            href="#user-content-fn-inline-0"
+            id="user-content-fnref-inline-0"
             data-footnote-ref="true"
             aria-describedby="footnote-label"
           >
@@ -1571,11 +1571,11 @@ describe("remark-footnotes-extra", () => {
           Footnotes
         </h2>
         <ol>
-          <li id="user-content-fn-footnote1">
+          <li id="user-content-fn-inline-0">
             <p>
               Footnote1{" "}
               <a
-                href="#user-content-fnref-footnote1"
+                href="#user-content-fnref-inline-0"
                 data-footnote-backref=""
                 aria-label="Back to reference 1"
                 class="data-footnote-backref"
@@ -1591,7 +1591,7 @@ describe("remark-footnotes-extra", () => {
   });
 
   // ******************************************
-  test("remark-footnotes-extra in markdown", async () => {
+  test("remark-inline-footnote in markdown", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1611,8 +1611,8 @@ describe("remark-footnotes-extra", () => {
         Fact1
         <sup>
           <a
-            href="#user-content-fn-footnote1"
-            id="user-content-fnref-footnote1"
+            href="#user-content-fn-inline-0"
+            id="user-content-fnref-inline-0"
             data-footnote-ref=""
             aria-describedby="footnote-label"
           >
@@ -1628,11 +1628,11 @@ describe("remark-footnotes-extra", () => {
           Footnotes
         </h2>
         <ol>
-          <li id="user-content-fn-footnote1">
+          <li id="user-content-fn-inline-0">
             <p>
               Footnote1{" "}
               <a
-                href="#user-content-fnref-footnote1"
+                href="#user-content-fnref-inline-0"
                 data-footnote-backref=""
                 aria-label="Back to reference 1"
                 class="data-footnote-backref"
@@ -1645,6 +1645,58 @@ describe("remark-footnotes-extra", () => {
       </section>
       "
     `);
+  });
+
+  // ******************************************
+  test("remark-inline-footnote, two notes in a paragraph, with a superscript", async () => {
+    const source = "A^[one] and B^[two], and 2^10^.";
+
+    for (const format of ["md", "mdx"] as const) {
+      const result = await renderStatic(source, { mdxOptions: { format } });
+
+      expect(result).toContain('A<sup><a href="#user-content-fn-inline-0"');
+      expect(result).toContain('B<sup><a href="#user-content-fn-inline-1"');
+      expect(result).toContain("2<sup>10</sup>.</p>");
+    }
+  });
+
+  // ******************************************
+  test("remark-inline-footnote, a link and a strong text in a note", async () => {
+    const source = "Venus^[See [Wikipedia](https://en.wikipedia.org) and **more**.] ok.";
+
+    for (const format of ["md", "mdx"] as const) {
+      const result = await renderStatic(source, { mdxOptions: { format } });
+
+      expect(result).toContain('Venus<sup><a href="#user-content-fn-inline-0"');
+      expect(result).toContain(
+        '<p>See <a href="https://en.wikipedia.org">Wikipedia</a> and <strong>more</strong>. <a href="#user-content-fnref-inline-0"',
+      );
+    }
+  });
+
+  // ******************************************
+  test("remark-inline-footnote, a note does not join a gfm footnote with the same label", async () => {
+    const source = "A[^1] and B^[1].\n\n[^1]: The GFM note";
+
+    for (const format of ["md", "mdx"] as const) {
+      const result = await renderStatic(source, { mdxOptions: { format } });
+
+      expect(result).toContain('A<sup><a href="#user-content-fn-1"');
+      expect(result).toContain('B<sup><a href="#user-content-fn-inline-0"');
+      expect(result).toContain('<p>The GFM note <a href="#user-content-fnref-1"');
+      expect(result).toContain('<p>1 <a href="#user-content-fnref-inline-0"');
+    }
+  });
+
+  // ******************************************
+  test("remark-inline-footnote, an escaped caret is not a note", async () => {
+    const source = "X \\^[not a note] y.";
+
+    for (const format of ["md", "mdx"] as const) {
+      const result = await renderStatic(source, { mdxOptions: { format } });
+
+      expect(result).toBe("<p>X ^[not a note] y.</p>");
+    }
   });
 
   // ******************************************

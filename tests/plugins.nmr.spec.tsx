@@ -1363,9 +1363,9 @@ describe("recma plugins", () => {
   });
 });
 
-describe("remark-footnotes-extra", () => {
+describe("remark-inline-footnote", () => {
   // ******************************************
-  test("remark-footnotes-extra in MDX", async () => {
+  test("remark-inline-footnote in MDX", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1384,8 +1384,8 @@ describe("remark-footnotes-extra", () => {
         Fact1
         <sup>
           <a
-            href="#user-content-fn-footnote1"
-            id="user-content-fnref-footnote1"
+            href="#user-content-fn-inline-0"
+            id="user-content-fnref-inline-0"
             data-footnote-ref="true"
             aria-describedby="footnote-label"
           >
@@ -1401,11 +1401,11 @@ describe("remark-footnotes-extra", () => {
           Footnotes
         </h2>
         <ol>
-          <li id="user-content-fn-footnote1">
+          <li id="user-content-fn-inline-0">
             <p>
               Footnote1{" "}
               <a
-                href="#user-content-fnref-footnote1"
+                href="#user-content-fnref-inline-0"
                 data-footnote-backref=""
                 aria-label="Back to reference 1"
                 class="data-footnote-backref"
@@ -1421,7 +1421,7 @@ describe("remark-footnotes-extra", () => {
   });
 
   // ******************************************
-  test("remark-footnotes-extra in markdown", async () => {
+  test("remark-inline-footnote in markdown", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1441,8 +1441,8 @@ describe("remark-footnotes-extra", () => {
         Fact1
         <sup>
           <a
-            href="#user-content-fn-footnote1"
-            id="user-content-fnref-footnote1"
+            href="#user-content-fn-inline-0"
+            id="user-content-fnref-inline-0"
             data-footnote-ref=""
             aria-describedby="footnote-label"
           >
@@ -1458,11 +1458,11 @@ describe("remark-footnotes-extra", () => {
           Footnotes
         </h2>
         <ol>
-          <li id="user-content-fn-footnote1">
+          <li id="user-content-fn-inline-0">
             <p>
               Footnote1{" "}
               <a
-                href="#user-content-fnref-footnote1"
+                href="#user-content-fnref-inline-0"
                 data-footnote-backref=""
                 aria-label="Back to reference 1"
                 class="data-footnote-backref"
