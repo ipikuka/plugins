@@ -28,6 +28,7 @@ If you don't want to install and configure any specific remark, rehype and recma
 The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - @richardtowers/remark-abbr
+- remark-abbr-text (internal, gives the text of an abbreviation to the plugins after, like smartypants)
 - remark-mdx-tolerant
 - remark-mdx-remove-expressions (onlyDangerousExpressions)
 - remark-smartypants

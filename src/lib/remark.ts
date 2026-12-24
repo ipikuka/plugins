@@ -23,6 +23,7 @@ import remarkMdxTolerant from "remark-mdx-tolerant";
 import remarkGuillemets from "remark-guillemets";
 
 import { trademarks, typographic, math, orEqual } from "./textr-plugins.js";
+import { remarkAbbrText } from "./remark-abbr-text.js";
 import { toTitleCase } from "./utils.js";
 
 type RemarkOptions = {
@@ -32,6 +33,7 @@ type RemarkOptions = {
 export function remarkPlugins({ format }: RemarkOptions): PluggableList {
   return [
     remarkAbbr,
+    remarkAbbrText, // the text of an abbreviation as its child, for the quotes of smartypants
     ...(format === "mdx"
       ? [
           remarkMdxTolerant,

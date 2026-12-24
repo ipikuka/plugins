@@ -1727,6 +1727,22 @@ describe("remark-inline-footnote", () => {
   });
 
   // ******************************************
+  test("remark-abbr, the quotes around an abbreviation are paired by smartypants", async () => {
+    for (const format of ["md", "mdx"] as const) {
+      expect(
+        await renderStatic(
+          `It converts "HTML" and 'HTML'.\n\n*[HTML]: Hyper Text Markup Language`,
+          {
+            mdxOptions: { format },
+          },
+        ),
+      ).toBe(
+        '<p>It converts “<abbr title="Hyper Text Markup Language">HTML</abbr>” and ‘<abbr title="Hyper Text Markup Language">HTML</abbr>’.</p>',
+      );
+    }
+  });
+
+  // ******************************************
   test("html in markdown is kept, a component like <Bar /> is removed", async () => {
     expect(
       await renderStatic("a <span>raw</span> b <Bar /> c", { mdxOptions: { format: "md" } }),
