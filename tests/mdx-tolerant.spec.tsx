@@ -106,6 +106,43 @@ describe("remark-mdx-tolerant, void elements", () => {
   });
 });
 
+// parsed as text, then remark-custom-header-id makes it the id of the heading
+describe("remark-mdx-tolerant, heading id", () => {
+  // ******************************************
+  test.each([
+    ["## Usage {#custom}", "custom", "Usage"],
+    ["## Usage {#custom} ##", "custom", "Usage"],
+    ["Usage {#custom}\n---", "custom", "Usage"],
+    ["## *Usage* {1 + 1} {#my-id_1}", "my-id_1", "<em>Usage</em> 2"],
+  ])("%j", async (source, id, content) => {
+    const html = await render(source);
+
+    expect(html).toContain(`<h2 id="${id}">`);
+    expect(html).toContain(`href="#${id}"`);
+    expect(html).toContain(`${content}</h2>`);
+    expect(html).not.toContain("{#");
+  });
+
+  // ******************************************
+  test("is the same as in markdown", async () => {
+    const source = "## Usage {#custom}\n\ntext {#custom}";
+
+    expect(await render(source)).toBe(
+      await renderStatic(source, { mdxOptions: { format: "md" } }),
+    );
+  });
+
+  // ******************************************
+  test("is text in a paragraph", async () => {
+    expect(await render("text {#custom}")).toBe("<p>text {#custom}</p>");
+  });
+
+  // ******************************************
+  test.each(["{#custom}", "## Usage {#a b}"])("is still an error, %j", async (source) => {
+    await expect(render(source)).rejects.toThrow();
+  });
+});
+
 describe("remark-mdx-tolerant, what it does not touch", () => {
   // ******************************************
   test("code fences and inline code", async () => {

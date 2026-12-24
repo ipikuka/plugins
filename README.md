@@ -305,7 +305,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| `## Title {#my-id}` | the heading ID that you choose, **markdown only**, since `{}` is an expression in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
+| `## Title {#my-id}` | the heading ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
 | `![^Caption](image.png)` | a `<figure>` with the caption | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
 | `![](video.mp4)` | a `<video>` | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
 
@@ -314,20 +314,21 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 - Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 - The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
 - In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw); an HTML that looks like a component, like `<Bar />`, is removed, see [Handlers](#handlers).
-- In MDX, `<<`, `<=` and an unclosed `<br>` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions).
+- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions).
 
 ### `<` in MDX
 
 The MDX parser treats every `<` as the start of JSX, so it normally crashes on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`.
 
-For `format: "mdx"`, the plugins include [`remark-mdx-tolerant`](https://www.npmjs.com/package/remark-mdx-tolerant) that parses those sequences as text, and the unclosed, lowercase `<br>` and `<hr>` as void elements, the same as `<br />` and `<hr />`. Code blocks, inline code, expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
+For `format: "mdx"`, the plugins include [`remark-mdx-tolerant`](https://www.npmjs.com/package/remark-mdx-tolerant) that parses those sequences as text, and the unclosed, lowercase `<br>` and `<hr>` as void elements, the same as `<br />` and `<hr />`. It parses the heading ID `{#my-id}` as text too, which MDX takes as an expression and crashes on. Code blocks, inline code, other expressions, ESM, blockquote markers and real JSX are left as they are. The typography (`« »`, `≤`, `≥`) is applied to text nodes only, as for markdown.
 
 Left to MDX as usual:
 
 - self-closing `<br />` and `<hr />`, which MDX already handles;
 - any uppercase name, since in MDX `<Br />` or `<HR />` is a component reference; so an unclosed `<BR>` is still an error, write `<br>` or `<br />` instead;
 - an unclosed tag that could be real JSX, like `a <b`, which is still an error;
-- a line that has only JSX tags on it, like `<Comp /> <br>`, where `<br>` is still an open tag; write `<br />` there, or put `<br>` on its own line.
+- a line that has only JSX tags on it, like `<Comp /> <br>`, where `<br>` is still an open tag; write `<br />` there, or put `<br>` on its own line;
+- `{#my-id}` at the start of a line, or with a space in it, which is still an error.
 
 ### Guillemets
 

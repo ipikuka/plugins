@@ -107,7 +107,7 @@
     "remark-inline-footnote": "^1.0.5",
     "remark-ins": "^1.2.7",
     "remark-mdx-remove-expressions": "^1.1.0",
-    "remark-mdx-tolerant": "^1.0.0",
+    "remark-mdx-tolerant": "^1.1.0",
     "remark-smartypants": "^3.1.0",
     "remark-supersub": "^1.0.0",
     "remark-textr": "^6.1.0",
