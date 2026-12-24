@@ -165,6 +165,22 @@ It is **`"md" | "mdx" | null | undefined`** option to adjust remark and rehype p
 
 It is **optional**, and default is `mdx`. Both `null` and `undefined` are treated as `mdx`.
 
+### Definition lists
+
+There is no option for it. Besides the plugin lists, `plugins()` returns `remarkRehypeOptions` with the `handlers` of **`remark-definition-list`**, so that a definition list becomes `<dl>`, `<dt>` and `<dd>`, not `<div>`. With `...plugins()` you get it as it is. If you pass your own `remarkRehypeOptions`, merge the handlers, otherwise yours replaces them:
+
+```typescript
+const { remarkRehypeOptions, ...rest } = plugins({ format: "md" });
+
+const compiledSource = await compile(source, {
+  ...rest,
+  remarkRehypeOptions: {
+    ...yourRemarkRehypeOptions,
+    handlers: { ...remarkRehypeOptions.handlers, ...yourRemarkRehypeOptions.handlers },
+  },
+});
+```
+
 ### Table of contents
 
 There is no option for it. **`rehype-flexible-toc`** puts the table of contents into `vfile.data.toc`, with the IDs that **`rehype-flexible-slug`** gives the headings.
@@ -266,6 +282,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | `::: warning My title` … `:::` | a box with a type and a title | [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-containers) |
 | `~> text` | a paragraph with a class, to align or style it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `=> text` | the same paragraph, wrapped in a `<div>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `Apple` and `: A fruit.` on the next line | a definition list, `<dl>` with `<dt>` and `<dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
 | `Fact^[the note]` | a footnote, written in place | [remark-footnotes-extra](https://www.npmjs.com/package/remark-footnotes-extra) |
 
 ### Code

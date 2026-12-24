@@ -1478,4 +1478,21 @@ describe("remark-footnotes-extra", () => {
       "
     `);
   });
+
+  // ******************************************
+  test("remark-definition-list in MDX and markdown", async () => {
+    for (const format of ["md", "mdx"] as const) {
+      // tight, the <p> is removed in <dd>
+      expect(await renderStatic("Apple\n: A fruit.", { mdxOptions: { format } })).toBe(
+        "<dl>\n<dt>Apple</dt>\n<dd>A fruit.\n</dd>\n</dl>",
+      );
+
+      // loose, the <p> is kept in <dd>
+      expect(
+        await renderStatic("Apple\n\n: A fruit.\n\n: A color.", { mdxOptions: { format } }),
+      ).toBe(
+        "<dl>\n<dt>Apple</dt>\n<dd>\n<p>A fruit.</p>\n</dd>\n<dd>\n<p>A color.</p>\n</dd>\n</dl>",
+      );
+    }
+  });
 });

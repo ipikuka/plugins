@@ -1,5 +1,6 @@
 import { describe, test, expect } from "vitest";
 import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
+import { defListHastHandlers } from "remark-definition-list";
 import type { Pluggable, PluginTuple } from "unified";
 
 import { plugins } from "../src/index.js";
@@ -42,5 +43,11 @@ describe("plugins options", () => {
 
     expect(hasRemoveExpressions(result.remarkPlugins)).toBe(false);
     expect(result.recmaPlugins).toBeUndefined();
+  });
+
+  // ******************************************
+  test("the definition list handlers for remark-rehype, in both formats", () => {
+    expect(plugins({ format: "md" }).remarkRehypeOptions.handlers).toBe(defListHastHandlers);
+    expect(plugins({ format: "mdx" }).remarkRehypeOptions.handlers).toBe(defListHastHandlers);
   });
 });
