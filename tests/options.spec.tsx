@@ -146,3 +146,93 @@ describe("the exported plugins", () => {
     }
   });
 });
+
+describe("the content of the TOC items has no icon of the heading link", () => {
+  const strip = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
+
+  // "last": the TOC runs after rehype-autolink-headings, as operateOnlyInComposedAst does
+  const compileWithToc = async (
+    source: string,
+    format: "md" | "mdx",
+    place: "own" | "last",
+  ) => {
+    const p = plugins({ format });
+    const isToc = (entry: Pluggable) =>
+      (isTuple(entry) ? entry[0] : entry) === rehypeFlexibleToc;
+    const list = p.rehypePlugins ?? [];
+
+    const file = await compile(source, {
+      ...p,
+      format,
+      rehypePlugins:
+        place === "own"
+          ? list
+          : [...list.filter((entry) => !isToc(entry)), ...list.filter(isToc)],
+    });
+
+    return { code: String(file), toc: strip(file.data.toc) as TocItem[] };
+  };
+
+  // ******************************************
+  test.each([
+    ["mdx", "own"],
+    ["mdx", "last"],
+    ["md", "own"],
+    ["md", "last"],
+  ] as const)("in %s, the TOC at its %s place", async (format, place) => {
+    const { code, toc } = await compileWithToc("## Usage", format, place);
+
+    expect(toc).toEqual([
+      {
+        value: "Usage",
+        content: [{ type: "text", value: "Usage" }],
+        href: "#usage",
+        depth: 2,
+        numbering: [1, 1],
+        parent: "root",
+        parentPath: [],
+        data: { id: "usage" },
+      },
+    ]);
+
+    // the icon is still in the heading
+    expect(code).toContain('className: "copylink"');
+  });
+
+  // ******************************************
+  test.each(["own", "last"] as const)(
+    "the other inline content stays, the TOC at its %s place",
+    async (place) => {
+      const source = "## Use **bold** `code` [link](https://example.com)";
+      const { toc } = await compileWithToc(source, "mdx", place);
+
+      expect(toc[0].value).toBe("Use bold code link");
+      expect(toc[0].content).toEqual([
+        { type: "text", value: "Use " },
+        {
+          type: "element",
+          tagName: "strong",
+          properties: {},
+          children: [{ type: "text", value: "bold" }],
+        },
+        { type: "text", value: " " },
+        {
+          type: "element",
+          tagName: "code",
+          properties: {},
+          children: [{ type: "text", value: "code" }],
+        },
+        { type: "text", value: " " },
+        { type: "text", value: "link" },
+      ]);
+    },
+  );
+
+  // ******************************************
+  test("an icon that is not the copy link stays", async () => {
+    const source = '## <icon></icon><icon class="star"></icon>Usage';
+    const { toc } = await compileWithToc(source, "md", "last");
+
+    expect(toc[0].content).toHaveLength(3);
+  });
+});
