@@ -23,7 +23,7 @@ A warm thanks 🙌 to [@ErfanEbrahimnia](https://github.com/ErfanEbrahimnia), [@
 
 ## When should I use this?
 
-If you don't want to install and configure any specific remark, rehype and recma plugin; **`@ipikuka/plugins`** provides you a plugin list that is opinionated and well tested. It also helps creating **table of contents (TOC)** for markdown/mdx content out of the box via **`rehype-flexible-toc`**.
+If you don't want to install and configure any specific remark, rehype and recma plugin; **`@ipikuka/plugins`** provides you a plugin list that is opinionated and well tested. It also helps creating **table of contents (TOC)** for markdown/mdx content out of the box via **`rehype-flexible-toc`**. See [What you can write](#what-you-can-write) for the syntax that the plugins add.
 
 The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
@@ -151,10 +151,6 @@ You can use the `serialize` wrappers in `pages` router of `nextjs` applications.
 > [!NOTE]
 > I will try to provide a complete example `nextjs` applications later.
 
-Thanks to **`@ipikuka/plugins`**, the markdown/mdx content will support **table of contents**, **containers**, **markers**, **aligned paragraphs**, **gfm syntax** (tables, strikethrough, task lists, autolinks etc.), **inserted texts**, **highlighted code fences**, **code titles**, **code line numbering and highlighting**, **autolink for headers**, **definition lists** etc. in addition to standard markdown syntax like **bold texts**, **italic texts**, **lists**, **blockquotes**, **headings** etc.
-
-Without **`@ipikuka/plugins`** the result would be a standart markdown result with no containers, no markers, no gfm syntax, no inserted texts, no highlighted code fences etc.
-
 ## Options
 
 ```typescript
@@ -243,7 +239,58 @@ const mdxSource = await serialize<TScope, TFrontmatter>(
 // ...
 ```
 
-## `<` in MDX
+## What you can write
+
+Besides the standard markdown (headings, **bold**, _italic_, lists, links, blockquotes and code), the plugins let you write the syntax below, the same way in markdown and MDX unless a row says otherwise. Each row shows one example only; follow the link for all the options.
+
+GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks like `https://example.com`, with [`remark-gfm`](https://www.npmjs.com/package/remark-gfm).
+
+### Text
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `==marked==` | `<mark>marked</mark>` | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
+| `=r=marked==` | a red marker, `r` is a color key | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
+| `++inserted++` | `<ins>inserted</ins>` | [remark-ins](https://www.npmjs.com/package/remark-ins) |
+| `H~2~O`, `21^st^` | H<sub>2</sub>O, 21<sup>st</sup> | [remark-supersub](https://www.npmjs.com/package/remark-supersub) |
+| `:rocket:` | 🚀 | [remark-emoji](https://www.npmjs.com/package/remark-emoji), [remark-gemoji](https://www.npmjs.com/package/remark-gemoji) |
+| `--`, `---`, `"quoted"`, `...` | –, —, “quoted”, … | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
+| `<<quote>>` | « quote » | [remark-guillemets](https://www.npmjs.com/package/remark-guillemets), see [Guillemets](#guillemets) |
+| `(c) 2024`, `Name(tm)` | © 2024, Name™ | see [Symbols](#symbols) |
+| `a <= b`, `+-`, `x (<<) y` | a ≤ b, ±, x ≪ y | [remark-textr](https://www.npmjs.com/package/remark-textr) with the textr plugins of this package |
+
+### Blocks
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `::: warning My title` … `:::` | a box with a type and a title | [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-containers) |
+| `~> text` | a paragraph with a class, to align or style it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `=> text` | the same paragraph, wrapped in a `<div>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `Fact^[the note]` | a footnote, written in place | [remark-footnotes-extra](https://www.npmjs.com/package/remark-footnotes-extra) |
+
+### Code
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| ```` ```js:file.js ```` | a title above the code | [remark-flexible-code-titles](https://www.npmjs.com/package/remark-flexible-code-titles) |
+| ```` ```js {1,3} showLineNumbers ```` | colored code, with line numbers and highlighted lines | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
+
+### Headings and images
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `## Title {#my-id}` | the heading ID that you choose, **markdown only**, since `{}` is an expression in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
+| `![^Caption](image.png)` | a `<figure>` with the caption | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
+| `![](video.mp4)` | a `<video>` | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
+
+### Done for you
+
+- Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
+- The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
+- In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw).
+- In MDX, `<<`, `<=` and an unclosed `<br>` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions).
+
+### `<` in MDX
 
 The MDX parser treats every `<` as the start of JSX, so it normally crashes on `<<`, `<=`, `<-`, `<3` and on unclosed `<br>` and `<hr>`.
 
@@ -256,7 +303,7 @@ Left to MDX as usual:
 - an unclosed tag that could be real JSX, like `a <b`, which is still an error;
 - a line that has only JSX tags on it, like `<Comp /> <br>`, where `<br>` is still an open tag; write `<br />` there, or put `<br>` on its own line.
 
-## Guillemets
+### Guillemets
 
 `<<` and `>>` become the guillemets `«` and `»` with [`remark-guillemets`](https://www.npmjs.com/package/remark-guillemets), with a narrow no-break space (U+202F) inside, the same way for markdown and MDX:
 
@@ -265,7 +312,7 @@ Left to MDX as usual:
 - `a << b and c >> d` is one pair, since there is no way to know it is math: write `a (<<) b and c (>>) d` for the math signs;
 - code and inline code are never touched, so use inline code to show `<<` or `(<<)` as written, e.g. `` `x << 3` ``.
 
-## Symbols
+### Symbols
 
 `(c)`, `(r)` and `(tm)` become `©`, `®` and `™` only where they can not be a list label like `(a), (b), (c)`:
 
