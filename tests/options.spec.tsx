@@ -4,7 +4,7 @@ import * as runtime from "react/jsx-runtime";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Root } from "mdast";
-import type { TocItem } from "../src/index.js";
+import type { FlexibleSlugOptions, TocItem } from "../src/index.js";
 import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import { defListHastHandlers } from "remark-definition-list";
 import type { Pluggable, PluginTuple } from "unified";
@@ -144,6 +144,30 @@ describe("the exported plugins", () => {
       expect(entries).toContain(rehypeFlexibleSlug);
       expect(entries).toContain(rehypeFlexibleToc);
     }
+  });
+});
+
+describe("rehypeFlexibleSlug with prefixExistingIds, replaced in the list", () => {
+  // ******************************************
+  test("prefixes the custom heading IDs, not the heading of the footnotes", async () => {
+    const p = plugins({ format: "mdx" });
+    const options: FlexibleSlugOptions = { prefix: () => "note-", prefixExistingIds: true };
+
+    const file = await compile("## Usage\n\n## Usage {#My_ID}\n\nFact^[note]", {
+      ...p,
+      rehypePlugins: (p.rehypePlugins ?? []).map((entry) =>
+        (isTuple(entry) ? entry[0] : entry) === rehypeFlexibleSlug
+          ? [rehypeFlexibleSlug, options]
+          : entry,
+      ),
+    });
+
+    expect((file.data.toc as TocItem[]).map((item) => item.href)).toEqual([
+      "#note-usage",
+      "#note-My_ID",
+    ]);
+    expect(String(file)).toContain('id: "footnote-label"');
+    expect(String(file)).toContain('"aria-describedby": "footnote-label"');
   });
 });
 
