@@ -8,7 +8,7 @@ import rehypeCodeMeta from "rehype-code-meta";
 import rehypePrismPlus from "rehype-prism-plus";
 import rehypeRaw, { type Options as RehypeRawOptions } from "rehype-raw";
 import rehypeFlexibleSlug from "rehype-flexible-slug";
-import rehypeFlexibleToc, { type FlexibleTocOptions } from "rehype-flexible-toc";
+import rehypeFlexibleToc, { type FlexibleTocOptions, type TocItem } from "rehype-flexible-toc";
 import rehypeImageToolkit from "rehype-image-toolkit";
 import { h } from "hastscript";
 import { visit, EXIT } from "unist-util-visit";
@@ -41,6 +41,27 @@ function rehypeRawIfNeeded(options: RehypeRawOptions) {
   };
 }
 
+/**
+ * the icon of the link that rehype-autolink-headings adds to the headings
+ */
+const copylink = () => h("icon.copylink");
+
+const isCopylink = (node: TocItem["content"][number]) =>
+  node.type === "element" &&
+  node.tagName === "icon" &&
+  Array.isArray(node.properties.className) &&
+  node.properties.className.includes("copylink");
+
+/**
+ * removes the icon from the content of the TOC items; it is there if the TOC runs after
+ * rehype-autolink-headings, since rehype-flexible-toc unwraps the link but keeps its children
+ */
+const removeCopylink = (toc: TocItem[]) => {
+  for (const item of toc) {
+    item.content = item.content.filter((node) => !isCopylink(node));
+  }
+};
+
 type RehypeOptions = {
   format: "md" | "mdx";
 };
@@ -59,6 +80,7 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
         skipParents: (node) =>
           node.type === "element" &&
           "dataFootnotes" in (node as unknown as { properties: object }).properties, // properties is required for elements in hast
+        callback: removeCopylink, // wherever the TOC runs, before or after the autolink
       } as FlexibleTocOptions,
     ],
     [
@@ -66,7 +88,7 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
       {
         behavior: "prepend",
         properties: { className: ["anchor-copylink"] },
-        content: () => [h("icon.copylink")],
+        content: () => [copylink()],
       } as AutoLinkHeadingsOptions,
     ],
     [rehypePrismPlus, { ignoreMissing: true }],

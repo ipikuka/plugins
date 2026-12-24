@@ -375,6 +375,8 @@ const slugEntry = rehypePlugins?.find((entry) => pluginOf(entry) === rehypeFlexi
 
 They are the same functions that are in the lists, so the comparison with `===` always works. Only the plugins that need to be found are exported, not all of them.
 
+If you wrap the entry of `rehypeFlexibleToc`, keep its options: its `callback` keeps the icon of the heading link out of the `content` of the TOC items, wherever the plugin runs in the list.
+
 ## Types
 
 This package is fully typed with [TypeScript][typescript].
