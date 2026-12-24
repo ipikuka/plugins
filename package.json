@@ -110,7 +110,8 @@
     "remark-mdx-tolerant": "^1.0.0",
     "remark-smartypants": "^3.1.0",
     "remark-supersub": "^1.0.0",
-    "remark-textr": "^6.1.0"
+    "remark-textr": "^6.1.0",
+    "unist-util-visit": "^5.2.0"
   },
   "peerDependencies": {
     "unified": "^11"

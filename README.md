@@ -49,7 +49,7 @@ _(exactly in specific order below)_
 The **rehype plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - rehype-code-meta
-- rehype-raw (only for markdown)
+- rehype-raw (in MDX, only if there is an HTML node)
 - rehype-flexible-slug
 - rehype-flexible-toc
 - rehype-autolink-headings
@@ -57,7 +57,7 @@ _(exactly in specific order below)_
 - rehype-pre-language
 - rehype-image-toolkit
 
-If you add a remark plugin that produces `html` nodes in MDX, add `rehype-raw` with `passThrough` yourself.
+In MDX, `rehype-raw` runs only if there is an HTML node, which happens only if you add a remark plugin that produces `html` nodes; otherwise the syntax tree stays as it is.
 
 The **recma plugins** (only for MDX content) that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_

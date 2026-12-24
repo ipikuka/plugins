@@ -6,20 +6,40 @@ import rehypeAutolinkHeadings, {
 import rehypePreLanguage from "rehype-pre-language";
 import rehypeCodeMeta from "rehype-code-meta";
 import rehypePrismPlus from "rehype-prism-plus";
-import rehypeRaw from "rehype-raw";
+import rehypeRaw, { type Options as RehypeRawOptions } from "rehype-raw";
 import rehypeFlexibleSlug from "rehype-flexible-slug";
 import rehypeFlexibleToc, { type FlexibleTocOptions } from "rehype-flexible-toc";
 import rehypeImageToolkit from "rehype-image-toolkit";
 import { h } from "hastscript";
+import { visit, EXIT } from "unist-util-visit";
 
 // from @mdx-js/mdx
-// const nodeTypes = [
-//   "mdxFlowExpression",
-//   "mdxJsxFlowElement",
-//   "mdxJsxTextElement",
-//   "mdxTextExpression",
-//   "mdxjsEsm",
-// ] as const;
+const nodeTypes = [
+  "mdxFlowExpression",
+  "mdxJsxFlowElement",
+  "mdxJsxTextElement",
+  "mdxTextExpression",
+  "mdxjsEsm",
+];
+
+/**
+ * runs rehype-raw only if there is a raw node in the tree, for MDX;
+ * there is no raw node in MDX unless a plugin produces an html node
+ */
+function rehypeRawIfNeeded(options: RehypeRawOptions) {
+  const transform = rehypeRaw(options);
+
+  return (...[tree, file]: Parameters<typeof transform>) => {
+    let hasRaw = false;
+
+    visit(tree, "raw", () => {
+      hasRaw = true;
+      return EXIT;
+    });
+
+    return hasRaw ? transform(tree, file) : undefined; // undefined: the tree stays the same
+  };
+}
 
 type RehypeOptions = {
   format: "md" | "mdx";
@@ -29,7 +49,8 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
   return [
     rehypeCodeMeta, // copy code.data.meta to code.properties.metastring
     // [rehypeRaw, { passThrough: nodeTypes }], // allow HTML elements in markdown, "passThrough" is for mdx
-    ...(format === "md" ? [rehypeRaw] : []), // allow HTML elements in markdown, there is no raw node in MDX
+    // allow HTML elements in markdown, and in MDX only if there is a raw node, "passThrough" is for mdx
+    format === "md" ? rehypeRaw : [rehypeRawIfNeeded, { passThrough: nodeTypes }],
     rehypeFlexibleSlug, // add id to headings.
     [
       rehypeFlexibleToc, // the table of contents in `vfile.data.toc`, from the heading ids

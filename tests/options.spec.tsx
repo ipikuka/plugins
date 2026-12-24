@@ -1,4 +1,10 @@
 import { describe, test, expect } from "vitest";
+import { compile, evaluate } from "@mdx-js/mdx";
+import * as runtime from "react/jsx-runtime";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { Root } from "mdast";
+import type { TocItem } from "../src/index.js";
 import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import { defListHastHandlers } from "remark-definition-list";
 import type { Pluggable, PluginTuple } from "unified";
@@ -57,5 +63,72 @@ describe("plugins options", () => {
 
     expect(md.html).toBeTypeOf("function");
     expect(mdx.html).toBeUndefined();
+  });
+});
+
+describe("rehype-raw in MDX, only if there is a raw node", () => {
+  // a remark plugin that produces an html node, which becomes a raw node
+  const remarkInjectHtml = () => (tree: Root) => {
+    tree.children.push({ type: "html", value: "<b>injected</b>" });
+  };
+
+  const render = async (source: string, injectHtml: boolean) => {
+    const p = plugins({ format: "mdx" });
+    const { default: MDXContent } = await evaluate(source, {
+      ...runtime,
+      ...p,
+      remarkPlugins: [...(p.remarkPlugins ?? []), ...(injectHtml ? [remarkInjectHtml] : [])],
+    });
+
+    return renderToStaticMarkup(
+      createElement(MDXContent, { components: { Foo: () => "foo" } }),
+    );
+  };
+
+  // ******************************************
+  test("an html node from a plugin is rendered, with the JSX", async () => {
+    expect(await render("Hi <Foo />", true)).toBe("<p>Hi foo</p>\n<b>injected</b>");
+  });
+
+  // ******************************************
+  test("without a raw node, the tree stays, so the footnote attributes are not rewritten", async () => {
+    expect(await render("Fact^[note]", false)).toContain('data-footnotes="true"');
+  });
+
+  // ******************************************
+  test("an html heading from a plugin gets an ID, an autolink and a TOC item", async () => {
+    const remarkInjectHeading = () => (tree: Root) => {
+      tree.children.push({ type: "html", value: "<h2>Injected</h2>" });
+    };
+
+    const p = plugins({ format: "mdx" });
+    const file = await compile("## Intro", {
+      ...p,
+      remarkPlugins: [...(p.remarkPlugins ?? []), remarkInjectHeading],
+    });
+
+    expect(String(file)).toContain('id: "injected"');
+    expect(String(file)).toContain('href: "#injected"');
+    expect((file.data.toc as TocItem[]).map((item) => item.href)).toEqual([
+      "#intro",
+      "#injected",
+    ]);
+  });
+});
+
+describe("rehype-raw in markdown", () => {
+  // ******************************************
+  test("an html heading gets an ID, an autolink and a TOC item", async () => {
+    const file = await compile("## Intro\n\n<h2>Raw heading</h2>", {
+      ...plugins({ format: "md" }),
+      format: "md",
+    });
+
+    expect(String(file)).toContain('id: "raw-heading"');
+    expect(String(file)).toContain('href: "#raw-heading"');
+    expect((file.data.toc as TocItem[]).map((item) => item.href)).toEqual([
+      "#intro",
+      "#raw-heading",
+    ]);
   });
 });
