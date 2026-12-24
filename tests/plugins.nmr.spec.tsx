@@ -1489,6 +1489,22 @@ describe("remark-inline-footnote", () => {
   });
 
   // ******************************************
+  test("remark-abbr keeps the partial entries intact", async () => {
+    for (const format of ["md", "mdx"] as const) {
+      expect(
+        await renderStatic(
+          "HTML, not xHTML, HTMLx or HTML5.\n\n*[HTML]: Hyper Text Markup Language",
+          {
+            mdxOptions: { format },
+          },
+        ),
+      ).toBe(
+        '<p><abbr title="Hyper Text Markup Language">HTML</abbr>, not xHTML, HTMLx or HTML5.</p>',
+      );
+    }
+  });
+
+  // ******************************************
   test("html in markdown is kept, a component like <Bar /> is removed", async () => {
     expect(
       await renderStatic("a <span>raw</span> b <Bar /> c", { mdxOptions: { format: "md" } }),
