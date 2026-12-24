@@ -9,7 +9,7 @@ import remarkMdxRemoveExpressions from "remark-mdx-remove-expressions";
 import { defListHastHandlers } from "remark-definition-list";
 import type { Pluggable, PluginTuple } from "unified";
 
-import { plugins } from "../src/index.js";
+import { plugins, rehypeFlexibleSlug, rehypeFlexibleToc } from "../src/index.js";
 
 const isTuple = (p: Pluggable): p is PluginTuple => Array.isArray(p);
 
@@ -130,5 +130,19 @@ describe("rehype-raw in markdown", () => {
       "#intro",
       "#raw-heading",
     ]);
+  });
+});
+
+describe("the exported plugins", () => {
+  // ******************************************
+  test("are the same functions that are in the rehype plugins, in both formats", () => {
+    for (const format of ["md", "mdx"] as const) {
+      const entries = (plugins({ format }).rehypePlugins ?? []).map((entry) =>
+        isTuple(entry) ? entry[0] : entry,
+      );
+
+      expect(entries).toContain(rehypeFlexibleSlug);
+      expect(entries).toContain(rehypeFlexibleToc);
+    }
   });
 });

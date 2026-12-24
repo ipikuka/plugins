@@ -352,11 +352,31 @@ A list label followed by a year as a word on its own, like `(c) 2024 yılında`,
 
 The plugins modifies the `mdast` (Markdown abstract syntax tree), the `hast` (HTML abstract syntax tree) and the `esast` (EcmaScript abstract syntax tree).
 
+## Exported plugins
+
+The package exports two plugins of the lists, with their option types, to find their entries in the lists and wrap them, such as for the source instance composition of `next-mdx-remote-client`:
+
+```typescript
+import {
+  plugins,
+  rehypeFlexibleSlug,
+  rehypeFlexibleToc,
+  type FlexibleSlugOptions,
+} from "@ipikuka/plugins";
+
+const pluginOf = (entry) => (Array.isArray(entry) ? entry[0] : entry);
+
+const { rehypePlugins } = plugins({ format: "mdx" });
+const slugEntry = rehypePlugins?.find((entry) => pluginOf(entry) === rehypeFlexibleSlug);
+```
+
+They are the same functions that are in the lists, so the comparison with `===` always works. Only the plugins that need to be found are exported, not all of them.
+
 ## Types
 
 This package is fully typed with [TypeScript][typescript].
 
-The package exports the type `Options`, `TocItem`.
+The package exports the types `Options`, `TocItem`, `FlexibleSlugOptions` and `FlexibleTocOptions`.
 
 ## Compatibility
 

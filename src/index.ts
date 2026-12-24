@@ -9,6 +9,10 @@ import { handlers } from "./lib/handlers.js";
 
 export type { TocItem };
 
+// to find the entries in the lists and wrap them, such as for the SICF of next-mdx-remote-client
+export { default as rehypeFlexibleSlug, type FlexibleSlugOptions } from "rehype-flexible-slug";
+export { default as rehypeFlexibleToc, type FlexibleTocOptions } from "rehype-flexible-toc";
+
 export type Options = {
   format?: "md" | "mdx" | null | undefined; // CompileOptions["format"] from @mdx-js/mdx
 };
