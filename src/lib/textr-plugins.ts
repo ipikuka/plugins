@@ -114,7 +114,8 @@ function math(input: string): string {
       .replace(/(\w+) *\(÷\) *(\w+)/g, `$1${nnbspace}÷${nnbspace}$2`)
       .replace(/(\w+) *\([/]\) *(\w+)/g, `$1${nnbspace}∕${nnbspace}$2`)
       .replace(/(\w+) *\([+]\) *(\w+)/g, `$1${nnbspace}+${nnbspace}$2`)
-      .replace(/ *= */g, `${nnbspace}=${nnbspace}`)
+      // a = b, only where = stands alone between words, so `!=`, `==` and `=>` stay
+      .replace(/(?<=[\w)]) *= *(?=[\w(])/g, `${nnbspace}=${nnbspace}`)
       // (<<) (>>) -> ≪ ≫, whatever is around them
       .replace(/ *\(<<\) */g, `${nnbspace}≪${nnbspace}`)
       .replace(/ *\(>>\) */g, `${nnbspace}≫${nnbspace}`)

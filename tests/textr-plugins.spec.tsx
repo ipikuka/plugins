@@ -1,7 +1,7 @@
 import { describe, test, expect } from "vitest";
 
 import { renderStatic } from "./utils/next-mdx-remote-client.js";
-import { trademarks, typographic } from "../src/lib/textr-plugins.js";
+import { trademarks, typographic, math } from "../src/lib/textr-plugins.js";
 
 const md = (source: string) => renderStatic(source, { mdxOptions: { format: "md" } });
 const mdx = (source: string) => renderStatic(source, { mdxOptions: { format: "mdx" } });
@@ -85,6 +85,38 @@ describe("textr typographic, in markdown and MDX", () => {
   ])("%j", async (input, output) => {
     expect(await md(input)).toBe(output);
     expect(await mdx(input)).toBe(output);
+  });
+});
+
+describe("textr math, the equal sign", () => {
+  const nnbsp = "\u202F";
+
+  // ******************************************
+  test.each([
+    // [input, output], "(x)" is there to run the plugin
+    ["a (x) b = c", `a${nnbsp}×${nnbsp}b${nnbsp}=${nnbsp}c`],
+    ["a (x) b=c", `a${nnbsp}×${nnbsp}b${nnbsp}=${nnbsp}c`],
+    ["(a)=(b) and 2 (x) 3", `(a)${nnbsp}=${nnbsp}(b) and 2${nnbsp}×${nnbsp}3`],
+  ])("an equal sign between words is spaced, %j", (input, output) => {
+    expect(math(input)).toBe(output);
+  });
+
+  // ******************************************
+  test.each([
+    ["a (x) b and x != y", `a${nnbsp}×${nnbsp}b and x != y`],
+    ["a (x) b and a == b", `a${nnbsp}×${nnbsp}b and a == b`],
+    ["a (x) b and x => y", `a${nnbsp}×${nnbsp}b and x => y`],
+    ["x (<<) y and a != b", `x${nnbsp}≪${nnbsp}y and a != b`],
+  ])("an equal sign with a symbol beside it stays, %j", (input, output) => {
+    expect(math(input)).toBe(output);
+  });
+
+  // ******************************************
+  test("in markdown and MDX", async () => {
+    const expected = `<p>a${nnbsp}×${nnbsp}b and x != y</p>`;
+
+    expect(await md("a (x) b and x != y")).toBe(expected);
+    expect(await mdx("a (x) b and x != y")).toBe(expected);
   });
 });
 
