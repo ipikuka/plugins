@@ -1462,9 +1462,7 @@ describe("recma plugins", () => {
     const formattedResult = await prettier.format(result, { parser: "mdx" });
 
     expect(formattedResult).toMatchInlineSnapshot(`
-      "<p>
-        Hi <bar></bar>
-      </p>
+      "<p>Hi</p>
       "
     `);
 
@@ -1632,6 +1630,24 @@ describe("remark-footnotes-extra", () => {
       </section>
       "
     `);
+  });
+
+  // ******************************************
+  test("remark-abbr in MDX and markdown, the definition is not rendered", async () => {
+    for (const format of ["md", "mdx"] as const) {
+      expect(
+        await renderStatic("The HTML spec.\n\n*[HTML]: Hyper Text Markup Language", {
+          mdxOptions: { format },
+        }),
+      ).toBe('<p>The <abbr title="Hyper Text Markup Language">HTML</abbr> spec.</p>');
+    }
+  });
+
+  // ******************************************
+  test("html in markdown is kept, a component like <Bar /> is removed", async () => {
+    expect(
+      await renderStatic("a <span>raw</span> b <Bar /> c", { mdxOptions: { format: "md" } }),
+    ).toBe("<p>a <span>raw</span> b  c</p>");
   });
 
   // ******************************************

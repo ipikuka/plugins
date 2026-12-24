@@ -165,9 +165,15 @@ It is **`"md" | "mdx" | null | undefined`** option to adjust remark and rehype p
 
 It is **optional**, and default is `mdx`. Both `null` and `undefined` are treated as `mdx`.
 
-### Definition lists
+### Handlers
 
-There is no option for it. Besides the plugin lists, `plugins()` returns `remarkRehypeOptions` with the `handlers` of **`remark-definition-list`**, so that a definition list becomes `<dl>`, `<dt>` and `<dd>`, not `<div>`. With `...plugins()` you get it as it is. If you pass your own `remarkRehypeOptions`, merge the handlers, otherwise yours replaces them:
+There is no option for it. Besides the plugin lists, `plugins()` returns `remarkRehypeOptions` with the `handlers` that some plugins need, so that:
+
+- a definition list becomes `<dl>`, `<dt>` and `<dd>`, not `<div>`, with the handlers of **`remark-definition-list`**;
+- the definition of an abbreviation, `*[HTML]: Hyper Text Markup Language`, is not rendered as text, for **`@richardtowers/remark-abbr`**;
+- in markdown only, an HTML that looks like a component, like `<Bar />`, is removed instead of becoming an unknown `<bar>` element.
+
+They were in [`@ipikuka/handlers`](https://www.npmjs.com/package/@ipikuka/handlers) before, so you don't need it anymore. With `...plugins()` you get them as they are. If you pass your own `remarkRehypeOptions`, merge the handlers, otherwise yours replaces them:
 
 ```typescript
 const { remarkRehypeOptions, ...rest } = plugins({ format: "md" });
@@ -269,6 +275,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | `=r=marked==` | a red marker, `r` is a color key | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
 | `++inserted++` | `<ins>inserted</ins>` | [remark-ins](https://www.npmjs.com/package/remark-ins) |
 | `H~2~O`, `21^st^` | H<sub>2</sub>O, 21<sup>st</sup> | [remark-supersub](https://www.npmjs.com/package/remark-supersub) |
+| `HTML` and `*[HTML]: Hyper Text Markup Language` | `<abbr title="Hyper Text Markup Language">HTML</abbr>` for each "HTML" | [remark-abbr](https://www.npmjs.com/package/@richardtowers/remark-abbr) |
 | `:rocket:` | 🚀 | [remark-emoji](https://www.npmjs.com/package/remark-emoji), [remark-gemoji](https://www.npmjs.com/package/remark-gemoji) |
 | `--`, `---`, `"quoted"`, `...` | –, —, “quoted”, … | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
 | `<<quote>>` | « quote » | [remark-guillemets](https://www.npmjs.com/package/remark-guillemets), see [Guillemets](#guillemets) |
@@ -304,7 +311,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 
 - Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 - The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
-- In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw).
+- In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw); an HTML that looks like a component, like `<Bar />`, is removed, see [Handlers](#handlers).
 - In MDX, `<<`, `<=` and an unclosed `<br>` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions).
 
 ### `<` in MDX

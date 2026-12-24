@@ -82,6 +82,7 @@
   "dependencies": {
     "@richardtowers/remark-abbr": "^1.1.5",
     "hastscript": "^9.0.3",
+    "mdast-util-to-hast": "^13.2.2",
     "recma-mdx-change-props": "^1.2.7",
     "recma-mdx-escape-missing-components": "^1.2.7",
     "recma-mdx-interpolate": "^1.1.10",

@@ -46,8 +46,16 @@ describe("plugins options", () => {
   });
 
   // ******************************************
-  test("the definition list handlers for remark-rehype, in both formats", () => {
-    expect(plugins({ format: "md" }).remarkRehypeOptions.handlers).toBe(defListHastHandlers);
-    expect(plugins({ format: "mdx" }).remarkRehypeOptions.handlers).toBe(defListHastHandlers);
+  test("the handlers for remark-rehype, html only for md", () => {
+    const md = plugins({ format: "md" }).remarkRehypeOptions.handlers;
+    const mdx = plugins({ format: "mdx" }).remarkRehypeOptions.handlers;
+
+    for (const handlers of [md, mdx]) {
+      expect(handlers).toMatchObject(defListHastHandlers);
+      expect(handlers.abbrDefinition).toBeTypeOf("function");
+    }
+
+    expect(md.html).toBeTypeOf("function");
+    expect(mdx.html).toBeUndefined();
   });
 });
