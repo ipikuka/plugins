@@ -727,6 +727,21 @@ describe("flexible plugins", () => {
   });
 
   // ******************************************
+  test("remark-flexible-paragraphs, a bare marker escaped with a double backslash stays as text", async () => {
+    const source = dedent(`
+      x \\\\=> y and a \\\\~> b, but ~> z
+    `);
+
+    for (const format of ["md", "mdx"] as const) {
+      const result = await renderStatic(source, { mdxOptions: { format } });
+
+      expect(result).toBe(
+        '<p>x =&gt; y and a ~&gt; b, but</p>\n<p class="flexible-paragraph">z</p>',
+      );
+    }
+  });
+
+  // ******************************************
   test("remark-flexible-paragraphs alignments in MDX", async () => {
     const source = dedent(`
       ~> hello

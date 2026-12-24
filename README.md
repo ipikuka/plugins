@@ -289,6 +289,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | `::: warning My title` … `:::` | a box with a type and a title | [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-containers) |
 | `~> text` | a paragraph with a class, to align or style it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `=> text` | the same paragraph, wrapped in a `<div>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `x \\=> y` | the text `x => y`; a bare `=>` or `~>` splits the paragraph anywhere, so escape it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `Apple` and `: A fruit.` on the next line | a definition list, `<dl>` with `<dt>` and `<dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
 | `Fact^[the note]` | a footnote, written in place | [remark-footnotes-extra](https://www.npmjs.com/package/remark-footnotes-extra) |
 
