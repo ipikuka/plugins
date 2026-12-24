@@ -20,8 +20,8 @@ export function plugins(options: Options = {}): {
   const format = options.format ?? "mdx";
 
   return {
-    remarkPlugins: remarkPlugins(),
-    rehypePlugins,
-    recmaPlugins: format === "md" ? undefined : recmaPlugins,
+    remarkPlugins: remarkPlugins({ format }),
+    rehypePlugins: rehypePlugins({ format }),
+    recmaPlugins: recmaPlugins({ format }),
   };
 }

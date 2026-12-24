@@ -50,12 +50,14 @@ _(exactly in specific order below)_
 The **rehype plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - rehype-code-meta
-- rehype-raw
+- rehype-raw (only for markdown)
 - rehype-flexible-slug
 - rehype-autolink-headings
 - rehype-prism-plus
 - rehype-pre-language
 - rehype-image-toolkit
+
+If you add a remark plugin that produces `html` nodes in MDX, add `rehype-raw` with `passThrough` yourself.
 
 The **recma plugins** (only for MDX content) that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
@@ -163,7 +165,7 @@ type Options = {
 
 ### format
 
-It is **`"md" | "mdx" | null | undefined`** option to adjust remark plugins and whether or not to employ recma plugins.
+It is **`"md" | "mdx" | null | undefined`** option to adjust remark and rehype plugins and whether or not to employ recma plugins.
 
 It is **optional**, and default is `mdx`. Both `null` and `undefined` are treated as `mdx`.
 

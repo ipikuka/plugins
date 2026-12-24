@@ -1502,14 +1502,14 @@ describe("remark-footnotes-extra", () => {
           <a
             href="#user-content-fn-footnote1"
             id="user-content-fnref-footnote1"
-            data-footnote-ref=""
+            data-footnote-ref="true"
             aria-describedby="footnote-label"
           >
             1
           </a>
         </sup>
       </p>
-      <section data-footnotes="" class="footnotes">
+      <section data-footnotes="true" class="footnotes">
         <h2 class="sr-only" id="footnote-label">
           <a class="anchor-copylink" href="#footnote-label">
             <icon class="copylink"></icon>

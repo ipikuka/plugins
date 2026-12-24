@@ -25,7 +25,7 @@ describe("plugins options", () => {
 
     expect(hasRemoveExpressions(result.remarkPlugins)).toBe(true);
     expect(result.remarkPlugins).toHaveLength(mdx.remarkPlugins?.length ?? -1);
-    expect(result.recmaPlugins).toBe(mdx.recmaPlugins);
+    expect(result.recmaPlugins).toEqual(mdx.recmaPlugins);
   });
 
   // ******************************************
@@ -37,12 +37,10 @@ describe("plugins options", () => {
   });
 
   // ******************************************
-  test("format md has the same remark plugins and no recma plugins", () => {
+  test("format md has no expression removal and no recma plugins", () => {
     const result = plugins({ format: "md" });
-    const mdx = plugins({ format: "mdx" });
 
-    expect(hasRemoveExpressions(result.remarkPlugins)).toBe(true);
-    expect(result.remarkPlugins).toHaveLength(mdx.remarkPlugins?.length ?? -1);
+    expect(hasRemoveExpressions(result.remarkPlugins)).toBe(false);
     expect(result.recmaPlugins).toBeUndefined();
   });
 });
