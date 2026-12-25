@@ -315,7 +315,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 - Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 - The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
 - In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw); an HTML that looks like a component, like `<Bar />`, is removed, see [Handlers](#handlers).
-- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions like `{process.env}` are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions). In a link, an image or a code, they are kept as text.
+- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions like `{process.env}` are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions). In the URL and the title of a link or an image, in the alt of an image, and in a code, they are kept as text. If the text of a link consists of only a dangerous expression, the link is removed completely.
 
 ### `<` in MDX
 
