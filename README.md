@@ -306,7 +306,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | You write | You get | Plugin |
 | --- | --- | --- |
 | `## Title {#my-id}` | the heading ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
-| `![^Caption](image.png)` | a `<figure>` with the caption | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
+| `![^Caption](image.png)` | a `<figure>` with the caption, which can have an expression like `{data.alt}` in MDX | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
 | `![{data.alt}](image.png)` | the value in the alt, in MDX; it works in the URL and the title too, and for links | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
 | `![](video.mp4)` | a `<video>` | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
 
