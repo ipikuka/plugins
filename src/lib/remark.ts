@@ -36,8 +36,13 @@ export function remarkPlugins({ format }: RemarkOptions): PluggableList {
     remarkAbbrText, // the text of an abbreviation as its child, for the quotes of smartypants
     ...(format === "mdx"
       ? [
-          // keeps {#my-id} as text, for remark-custom-header-id
-          [remarkMdxTolerant, { tolerateCustomIdInBraces: true }] as Pluggable,
+          [
+            remarkMdxTolerant,
+            {
+              tolerateCustomIdInBraces: true, // keeps {#my-id} as text, for remark-custom-header-id
+              keepBracesInImageAlt: true, // keeps ![{data.alt}](src) as it is, for recma-mdx-interpolate
+            },
+          ] as Pluggable,
           [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable,
         ]
       : []),
