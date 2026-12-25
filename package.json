@@ -106,7 +106,7 @@
     "remark-guillemets": "^1.0.0",
     "remark-inline-footnote": "^1.0.5",
     "remark-ins": "^1.2.7",
-    "remark-mdx-remove-expressions": "^1.2.0",
+    "remark-mdx-remove-expressions": "^1.2.1",
     "remark-mdx-tolerant": "^1.2.0",
     "remark-smartypants": "^3.1.0",
     "remark-supersub": "^1.0.0",
