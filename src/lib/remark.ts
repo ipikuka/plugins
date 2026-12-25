@@ -36,7 +36,8 @@ export function remarkPlugins({ format }: RemarkOptions): PluggableList {
     remarkAbbrText, // the text of an abbreviation as its child, for the quotes of smartypants
     ...(format === "mdx"
       ? [
-          remarkMdxTolerant,
+          // keeps {#my-id} as text, for remark-custom-header-id
+          [remarkMdxTolerant, { tolerateCustomIdInBraces: true }] as Pluggable,
           [remarkMdxRemoveExpressions, { onlyDangerousExpressions: true }] as Pluggable,
         ]
       : []),
