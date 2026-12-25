@@ -307,6 +307,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 | --- | --- | --- |
 | `## Title {#my-id}` | the heading ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
 | `![^Caption](image.png)` | a `<figure>` with the caption | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
+| `![{data.alt}](image.png)` | the value in the alt, in MDX; it works in the URL and the title too, and for links | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
 | `![](video.mp4)` | a `<video>` | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
 
 ### Done for you
@@ -314,7 +315,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 - Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 - The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
 - In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw); an HTML that looks like a component, like `<Bar />`, is removed, see [Handlers](#handlers).
-- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions).
+- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions like `{process.env}` are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions). In a link, an image or a code, they are kept as text.
 
 ### `<` in MDX
 
