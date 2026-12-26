@@ -198,6 +198,37 @@ There is no option for it. **`rehype-flexible-toc`** puts the table of contents 
 
 The type of an item is exported as `TocItem`.
 
+In MDX, a heading may have an expression, like `## Hi {name}`. The ID and the table of contents don't have its value, since it is known only when the page is rendered. They have the expression as it is written, the same as in markdown:
+
+| Heading | ID | In the table of contents |
+| --- | --- | --- |
+| `## Hi {name}` | `hi-name` | `Hi {name}` |
+| `## {frontmatter.title}` | `frontmattertitle` | `{frontmatter.title}` |
+
+If you need the values, wrap **`rehypeFlexibleSlug`** and **`rehypeFlexibleToc`** with [`unified-mdx-expression-values`](https://www.npmjs.com/package/unified-mdx-expression-values):
+
+```javascript
+import { plugins, rehypeFlexibleSlug, rehypeFlexibleToc } from "@ipikuka/plugins";
+import { withExpressionValues } from "unified-mdx-expression-values";
+
+const needsValues = [rehypeFlexibleSlug, rehypeFlexibleToc];
+
+const withValues = (list, getContext) =>
+  list.map((entry) => {
+    const [plugin, ...options] = Array.isArray(entry) ? entry : [entry];
+
+    return needsValues.includes(plugin)
+      ? [withExpressionValues(plugin, getContext), ...options]
+      : entry;
+  });
+
+const mdxOptions = plugins({ format: "mdx" });
+
+mdxOptions.rehypePlugins = withValues(mdxOptions.rehypePlugins, getContext);
+```
+
+`getContext` returns the values, like `() => ({ frontmatter, name })`. With `next-mdx-remote-client` version 3.1.0+, give its `getSourceContext`. Or use [`@ipikuka/mdx`](https://www.npmjs.com/package/@ipikuka/mdx) version 2+, which does it for you.
+
 ### Examples:
 
 #### Example with `@mdx-js/mdx`
@@ -315,7 +346,7 @@ GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks lik
 - Every heading gets an ID and a link to itself, with [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) and [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 - The table of contents is put into `vfile.data.toc`, see [Table of contents](#table-of-contents).
 - In markdown, HTML elements like `<span>` work, with [rehype-raw](https://www.npmjs.com/package/rehype-raw); an HTML that looks like a component, like `<Bar />`, is removed, see [Handlers](#handlers).
-- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions like `{process.env}` are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions). In the URL and the title of a link or an image, in the alt of an image, and in a code, they are kept as text. If the text of a link consists of only a dangerous expression, the link is removed completely.
+- In MDX, `<<`, `<=`, an unclosed `<br>` and a heading ID `{#my-id}` don't crash, see [`<` in MDX](#-in-mdx); and the dangerous expressions like `{process.env}` are removed, with [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions). In the URL and the title of a link or an image, in the alt of an image, and in a code, they are kept as text. If a dangerous expression is the only content of a heading, a paragraph, a link or a component, that element is removed too, so that no empty element is left; only a table cell is kept, as empty.
 
 ### `<` in MDX
 
@@ -377,6 +408,8 @@ const slugEntry = rehypePlugins?.find((entry) => pluginOf(entry) === rehypeFlexi
 They are the same functions that are in the lists, so the comparison with `===` always works. Only the plugins that need to be found are exported, not all of them.
 
 If you wrap the entry of `rehypeFlexibleToc`, keep its options: its `callback` keeps the icon of the heading link out of the `content` of the TOC items, wherever the plugin runs in the list.
+
+Keep the options of `rehypeFlexibleSlug` as well: both entries have `keepExpressionsAsText`, for the [expressions in the headings](#table-of-contents) in MDX.
 
 ## Types
 
