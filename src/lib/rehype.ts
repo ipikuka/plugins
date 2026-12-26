@@ -72,7 +72,7 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
     // [rehypeRaw, { passThrough: nodeTypes }], // allow HTML elements in markdown, "passThrough" is for mdx
     // allow HTML elements in markdown, and in MDX only if there is a raw node, "passThrough" is for mdx
     format === "md" ? rehypeRaw : [rehypeRawIfNeeded, { passThrough: nodeTypes }],
-    rehypeFlexibleSlug, // add id to headings.
+    [rehypeFlexibleSlug, { keepExpressionsAsText: format === "mdx" }], // add id to headings.
     [
       rehypeFlexibleToc, // the table of contents in `vfile.data.toc`, from the heading ids
       {
@@ -80,6 +80,7 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
         skipParents: (node) =>
           node.type === "element" &&
           "dataFootnotes" in (node as unknown as { properties: object }).properties, // properties is required for elements in hast
+        keepExpressionsAsText: format === "mdx", // the same as in the ids
         callback: removeCopylink, // wherever the TOC runs, before or after the autolink
       } as FlexibleTocOptions,
     ],
