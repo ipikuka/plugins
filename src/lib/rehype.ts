@@ -76,10 +76,6 @@ export function rehypePlugins({ format }: RehypeOptions): PluggableList {
     [
       rehypeFlexibleToc, // the table of contents in `vfile.data.toc`, from the heading ids
       {
-        // skip the "Footnotes" heading of the footnote section
-        skipParents: (node) =>
-          node.type === "element" &&
-          "dataFootnotes" in (node as unknown as { properties: object }).properties, // properties is required for elements in hast
         keepExpressionsAsText: format === "mdx", // the same as in the ids
         callback: removeCopylink, // wherever the TOC runs, before or after the autolink
       } as FlexibleTocOptions,

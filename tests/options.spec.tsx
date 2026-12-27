@@ -165,6 +165,7 @@ describe("rehypeFlexibleSlug with prefixExistingIds, replaced in the list", () =
     expect((file.data.toc as TocItem[]).map((item) => item.href)).toEqual([
       "#note-usage",
       "#note-My_ID",
+      "#footnote-label",
     ]);
     expect(String(file)).toContain('id: "footnote-label"');
     expect(String(file)).toContain('"aria-describedby": "footnote-label"');
