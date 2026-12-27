@@ -198,6 +198,8 @@ There is no option for it. **`rehype-flexible-toc`** puts the table of contents 
 
 The type of an item is exported as `TocItem`.
 
+If the document has footnotes, the "Footnotes" heading that `remark-rehype` creates is in the table of contents too, as the last item, with the ID `footnote-label`.
+
 In MDX, a heading may have an expression, like `## Hi {name}`. The ID and the table of contents don't have its value, since it is known only when the page is rendered. They have the expression as it is written, the same as in markdown:
 
 | Heading | ID | In the table of contents |

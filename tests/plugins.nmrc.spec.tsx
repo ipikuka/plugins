@@ -1421,11 +1421,9 @@ describe("flexible plugins", () => {
 
 describe("recma plugins", () => {
   // ******************************************
-  test("rehype-flexible-toc skips the heading of the footnote section", async () => {
+  test("rehype-flexible-toc has the heading of the footnote section", async () => {
     const source = dedent`
       ## Fact[^1]
-
-      ## Footnotes
 
       [^1]: Footnote1
     `;
@@ -1438,8 +1436,11 @@ describe("recma plugins", () => {
 
       if ("error" in mdxSource) throw mdxSource.error;
 
-      // the author's "Footnotes" heading is in, the generated one (#footnote-label) is not
-      expect(mdxSource.scope.toc?.map((item) => item.href)).toEqual(["#fact", "#footnotes"]);
+      // the "Footnotes" heading that remark-rehype generates is in
+      expect(mdxSource.scope.toc?.map((item) => item.href)).toEqual([
+        "#fact",
+        "#footnote-label",
+      ]);
     }
   });
 
