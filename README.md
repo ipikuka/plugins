@@ -306,14 +306,14 @@ The standard markdown, with [`remark-gfm`](https://www.npmjs.com/package/remark-
 
 | You write | You get |
 | --- | --- |
-| `**bold**` or `__bold__` | `<strong>bold</strong>` |
-| `*italic*` or `_italic_` | `<em>italic</em>` |
+| `**bold**`<br>`__bold__` | `<strong>bold</strong>` |
+| `*italic*`<br>`_italic_` | `<em>italic</em>` |
 | `***both***` | `<em><strong>both</strong></em>` |
 | `~~deleted~~` | `<del>deleted</del>`; a single tilde is a [subscript](#marked-inserted-subscript-and-superscript) |
 | `` `code` `` | `<code>code</code>`, nothing is changed in it, except `{{name}}` in MDX, see [Expressions](#expressions-in-mdx) |
 | `[text](https://example.com "title")` | `<a href="https://example.com" title="title">text</a>` |
-| `[text][ref]` and `[ref]: https://example.com` | the same link, the URL is written in another place |
-| `https://example.com`, `www.example.com`, `me@example.com` | a link; `<https://example.com>` is only for markdown, it is an error in MDX |
+| `[text][ref]`<br><br>`[ref]: https://example.com` | the same link, the URL is written in another place |
+| `https://example.com`<br>`www.example.com`<br>`me@example.com` | a link; `<https://example.com>` is only for markdown, it is an error in MDX |
 | two spaces or `\` at the end of a line | a line break, `<br/>`; `<br>` works too, also in MDX |
 | `\*text\*` | `*text*`, not italic |
 
@@ -332,7 +332,7 @@ The standard markdown, with [`remark-gfm`](https://www.npmjs.com/package/remark-
 | You write | You get |
 | --- | --- |
 | `==**bold** and [link](url)==` | a `<mark>` that has a `<strong>` and an `<a>` in it |
-| `**==marked==**`, `[==marked==](url)`, `## ==marked==` | a `<mark>` in a `<strong>`, in a link, in a heading |
+| `**==marked==**`<br>`[==marked==](url)`<br>`## ==marked==` | a `<mark>` in a `<strong>`<br>a `<mark>` in a link<br>a `<mark>` in a heading |
 | `==++inserted++ H~2~O :rocket:==` | a `<mark>` that has an `<ins>`, a `<sub>` and an emoji in it |
 | `==Hi {props.name}==` | a `<mark>` that has the value in it, in MDX |
 
@@ -356,54 +356,52 @@ They are for the text only, a code is never changed.
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| `"quoted"`, `'quoted'`, `it's` | “quoted”, ‘quoted’, it’s | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
-| `a -- b`, `a --- b` | a – b, a — b | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
-| `wait...` or `wait..` | wait… | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants), [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `"quoted"`<br>`'quoted'`<br>`it's` | “quoted”<br>‘quoted’<br>it’s | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
+| `a -- b`<br>`a --- b` | a – b<br>a — b | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
+| `wait...`<br>`wait..` | wait… | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants), [remark-textr](https://www.npmjs.com/package/remark-textr) |
 | `<<quote>>` | « quote », it can contain other syntax like `<<**bold**>>` | [remark-guillemets](https://www.npmjs.com/package/remark-guillemets), see [Guillemets](#guillemets) |
-| `(c) 2024`, `Name(r)`, `Name(tm)` | © 2024, Name®, Name™ | [remark-textr](https://www.npmjs.com/package/remark-textr), see [Symbols](#symbols) |
-| `a <= b`, `a >= b` | a ≤ b, a ≥ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
-| `a (<<) b`, `a (>>) b` | a ≪ b, a ≫ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
-| `2 (x) 3`, `6 (/) 2`, `6 (÷) 2` | 2 × 3, 6 ∕ 2, 6 ÷ 2 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
-| `5 (-) 2`, `5 (+) 2` | 5 − 2, 5 + 2, with the real minus sign | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `(c) 2024`<br>`Name(r)`<br>`Name(tm)` | © 2024<br>Name®<br>Name™ | [remark-textr](https://www.npmjs.com/package/remark-textr), see [Symbols](#symbols) |
+| `a <= b`<br>`a >= b` | a ≤ b<br>a ≥ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `a (<<) b`<br>`a (>>) b` | a ≪ b<br>a ≫ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `2 (x) 3`<br>`6 (/) 2`<br>`6 (÷) 2` | 2 × 3<br>6 ∕ 2<br>6 ÷ 2 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `5 (-) 2`<br>`5 (+) 2` | 5 − 2, with the real minus sign<br>5 + 2 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
 | `5 +- 1` | 5 ± 1 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
-| `what????`, `no!!!!!`, `a,, b`, `a , b` | what???, no!!!, a, b, a, b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
-| `:rocket:`, `:+1:`, `:tr:` | 🚀, 👍, 🇹🇷; an unknown one is left as written | [remark-gemoji](https://www.npmjs.com/package/remark-gemoji), [remark-emoji](https://www.npmjs.com/package/remark-emoji) |
+| `what????`<br>`no!!!!!`<br>`a,, b`<br>`a , b` | what???<br>no!!!<br>a, b<br>a, b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `:rocket:`<br>`:+1:`<br>`:tr:` | 🚀<br>👍<br>🇹🇷; an unknown one is left as written | [remark-gemoji](https://www.npmjs.com/package/remark-gemoji), [remark-emoji](https://www.npmjs.com/package/remark-emoji) |
 | `:)`, `:D`, `;)`, `:(`, `<3` | 😃, 😄, 😉, 😦, ❤️ | [remark-emoji](https://www.npmjs.com/package/remark-emoji) |
-| `HTML` and `*[HTML]: Hyper Text Markup Language` | `<abbr title="Hyper Text Markup Language">HTML</abbr>` for each "HTML" | [remark-abbr](https://www.npmjs.com/package/@richardtowers/remark-abbr) |
+| `HTML`<br><br>`*[HTML]: Hyper Text Markup Language` | `<abbr title="Hyper Text Markup Language">HTML</abbr>` for each "HTML" | [remark-abbr](https://www.npmjs.com/package/@richardtowers/remark-abbr) |
 
 The definition of an abbreviation, `*[HTML]: …`, is written on its own line, anywhere in the document, and is not shown.
 
 ### Paragraphs
 
-| You write | You get | Plugin |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You&nbsp;write&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | You get | Plugin |
 | --- | --- | --- |
 | `text` | `<p>text</p>` | |
 | `~> text` | `<p class="flexible-paragraph">text</p>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `=> text` | the same paragraph, wrapped in a `<div class="flexible-paragraph-wrapper">` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 | `~\|> text` | a centered paragraph | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `~:\|> text`, `~\|:> text`, `~::> text` | a paragraph that is aligned to the left, to the right, or justified | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `~w> text` | a paragraph with the class `flexiparaph-warning`; any letter or digit is a [class](#paragraph-classes) | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `~aw\|> text`, `~:w> text`, `~w:> text` | the classes and the alignment together: centered with two classes, left, right | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `x \\=> y`, `x \\~> y` | the text `x => y`, `x ~> y` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-
-- Everything that is written with `~` can be written with `=` as well, for the paragraph in a `<div>`: `=w|> text`.
-- The paragraph can contain everything that is inline, like `~|> **bold** ==marked==`.
-- A bare `=>` or `~>` starts a new paragraph anywhere in the text, so escape it with two backslashes, or use inline code.
-
-#### Paragraph classes
-
-`a` alert, `b` blue, `c` caution, `d` danger, `e` error, `f` framed, `g` green, `h` horizontal, `i` info, `j` jumbo, `k` kindle, `l` lokum, `m` menu, `n` note, `o` ordinary, `p` pack, `q` quantity, `r` red, `s` success, `t` tip, `u` unified, `v` verticle, `w` warning, `x` xray, `y` yellow, `z` zigzag, and `0` to `9` for `type-0` to `type-9`.
-
-They are class names like `flexiparaph-warning`, the styles are yours.
+| `~:\|> text` | a paragraph that is aligned to the left | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~\|:> text` | a paragraph that is aligned to the right | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~::> text` | a justified paragraph | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~w> text` | a paragraph with the class `flexiparaph-warning`; any letter or digit gives a class, the styles are yours | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `x \\=> y`<br>`x \\~> y` | the text `x => y`<br>the text `x ~> y` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
 
 ### Headings
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| `# Title` … `###### Title` | `<h1>` … `<h6>`, each with an ID like `title` and a link to itself | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug), [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings) |
-| the same heading twice | the IDs `title` and `title-1` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `# Title` | `<h1 id="title">Title</h1>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `## Title` | `<h2 id="title">Title</h2>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `### Title` | `<h3 id="title">Title</h3>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `#### Title` | `<h4 id="title">Title</h4>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `##### Title` | `<h5 id="title">Title</h5>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `###### Title` | `<h6 id="title">Title</h6>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `## Title`<br><br>`## Title` | `<h2 id="title">Title</h2>`<br><br>`<h2 id="title-1">Title</h2>` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
 | `## Title {#my-id}` | the ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
 | `## Title \|\|my-id\|\|` | the same, in another way | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
+
+Each heading has a link to itself as well, with [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings).
 
 A heading can contain everything that is inline, like `## The **bold** ==title==`; the ID and the table of contents have its text.
 
@@ -413,13 +411,13 @@ A heading can contain everything that is inline, like `## The **bold** ==title==
 | --- | --- | --- |
 | `- item`, `* item` or `+ item` | an unordered list | |
 | `1. item` | an ordered list; `3. item` starts it from 3 | |
-| `- [x] done` and `- [ ] to do` | a task list, with checkboxes | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
+| `- [x] done`<br>`- [ ] to do` | a task list, with checkboxes | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
 | `> text` | a blockquote | |
 | `---` on its own line | `<hr/>` | |
-| `\| a \| b \|` and `\| :- \| -: \|` below it | a table, whose columns are aligned to the left and to the right; `:-:` is for the center | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
-| `Apple` and `: A fruit.` on the next line | a definition list, `<dl>` with `<dt>` and `<dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
-| `Fact[^1]` and `[^1]: The note.` | a footnote; the notes are listed at the end, with links back | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
-| `Fact^[The note.]` | a footnote, written in place | [remark-inline-footnote](https://www.npmjs.com/package/remark-inline-footnote) |
+| `\| Name \| Price \|`<br>`\| :--- \| ----: \|`<br>`\| Tea  \|     5 \|` | a table, whose columns are aligned to the left and to the right; `:---:` is for the center | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
+| `Apple`<br>`: A fruit.` | a definition list, `<dl>` with `<dt>Apple</dt>` and `<dd>A fruit.</dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
+| `Fact[^1]`<br><br>`[^1]: The note.` | a footnote; the notes are listed at the end, with links back | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
+| `Fact^[The note.]` | a footnote, written in place (inline footnote) | [remark-inline-footnote](https://www.npmjs.com/package/remark-inline-footnote) |
 
 - A list item, a blockquote and a definition can contain other blocks, when they are indented (or start with `>` in a blockquote): lists, codes, containers and more.
 - A table cell, a term and a footnote written in place can contain everything that is inline. To write a `|` in a table cell, escape it, `\|`; for a new line, write `<br>`.
@@ -431,10 +429,7 @@ With [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-
 
 ```markdown
 ::: warning Be careful
-The text with **bold** and a list:
-
-- item
-
+The text with **bold**.
 :::
 ```
 
@@ -442,14 +437,13 @@ gives
 
 ```html
 <admonition class="remark-container warning" data-type="warning" data-title="Be Careful">
-  <p>The text with <strong>bold</strong> and a list:</p>
-  <ul><li>item</li></ul>
+  <p>The text with <strong>bold</strong>.</p>
 </admonition>
 ```
 
 It is an `<admonition>` element, so provide a component for it, which gets `data-type` and `data-title`, for example `components: { admonition: MyAdmonition }`.
 
-| You write | You get |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You&nbsp;write&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | You get |
 | --- | --- |
 | `::: warning Be careful` | `data-type="warning"`, `data-title="Be Careful"`; the first letters of the title are made uppercase |
 | `::: warning` | `data-title="Warning"`, the type is the title |
@@ -508,7 +502,7 @@ With [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit).
 | `![^Caption](image.png)` | a `<figure>` with the image and `<figcaption>Caption</figcaption>` |
 | `![^^alt](image.png)` | a `<figure>` without a caption |
 | `![&alt](image.png)` | the image is taken out of the paragraph, without a `<figure>` |
-| `![alt]([image.png])` or `![alt]((image.png))` | the image is a link to itself, which opens in a new tab |
+| `![alt]([image.png])`<br>`![alt]((image.png))` | the image is a link to itself, which opens in a new tab |
 | `![^Caption]([image.png])` | the whole `<figure>` is the link |
 | `![^Caption]((image.png))` | only the image in the `<figure>` is the link |
 | `[![alt](image.png)](url)` | the image is a link to another place; `![^Caption](…)` works in it too |
@@ -530,7 +524,7 @@ Only for MDX; in markdown, they are left as written. The values come from the pr
 | --- | --- | --- |
 | `Hi {name}, {1 + 1}` | the values | |
 | `{/* comment */}` | nothing | |
-| `**{name}**`, `==Hi {name}==`, `<<{name}>>`, `[{name}](url)` | the value, in other syntax; not in `~{name}~` and `^{name}^` | |
+| `**{name}**`<br>`==Hi {name}==`<br>`<<{name}>>`<br>`[{name}](url)` | the value, in other syntax; not in `~{name}~` and `^{name}^` | |
 | `[text](/users/{id} "{title}")` | the values in the URL and in the title | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
 | `![{data.alt}](/images/{file} "{title}")` | the values in the alt, in the URL and in the title | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate), [remark-mdx-tolerant](https://www.npmjs.com/package/remark-mdx-tolerant) |
 | `![^{data.alt}](image.png)` | the value in the alt and in the caption | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
@@ -542,7 +536,7 @@ Only for MDX; in markdown, they are left as written. The values come from the pr
 
 | You write | In markdown | In MDX |
 | --- | --- | --- |
-| `<kbd>Ctrl</kbd>`, `==<kbd>Ctrl</kbd>==` | works | works |
+| `<kbd>Ctrl</kbd>`<br>`==<kbd>Ctrl</kbd>==` | works | works |
 | `<span style="color:red">` | works | an error, write `style={{ color: "red" }}` |
 | `<div>` with markdown in it, between empty lines | works | works |
 | `<MyComponent />` | removed | your component; nothing, if you don't provide it |
