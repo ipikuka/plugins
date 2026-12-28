@@ -298,51 +298,260 @@ const mdxSource = await serialize<TScope, TFrontmatter>(
 
 ## What you can write
 
-Besides the standard markdown (headings, **bold**, _italic_, lists, links, blockquotes and code), the plugins let you write the syntax below, the same way in markdown and MDX unless a row says otherwise. Each row shows one example only; follow the link for all the options.
+Below is the full list, from the simplest markdown syntax to what the plugins add, with the opinionated settings of this package. It works the same way in markdown and MDX, unless a row says otherwise. The outputs are shortened; for example, a `<mark>` has class names too.
 
-GFM is on too: tables, `~~strikethrough~~`, task lists `- [x]` and autolinks like `https://example.com`, with [`remark-gfm`](https://www.npmjs.com/package/remark-gfm).
+### Basic text
 
-### Text
+The standard markdown, with [`remark-gfm`](https://www.npmjs.com/package/remark-gfm) for the strikethrough and the bare links.
+
+| You write | You get |
+| --- | --- |
+| `**bold**` or `__bold__` | `<strong>bold</strong>` |
+| `*italic*` or `_italic_` | `<em>italic</em>` |
+| `***both***` | `<em><strong>both</strong></em>` |
+| `~~deleted~~` | `<del>deleted</del>`; a single tilde is a [subscript](#marked-inserted-subscript-and-superscript) |
+| `` `code` `` | `<code>code</code>`, nothing is changed in it, except `{{name}}` in MDX, see [Expressions](#expressions-in-mdx) |
+| `[text](https://example.com "title")` | `<a href="https://example.com" title="title">text</a>` |
+| `[text][ref]` and `[ref]: https://example.com` | the same link, the URL is written in another place |
+| `https://example.com`, `www.example.com`, `me@example.com` | a link; `<https://example.com>` is only for markdown, it is an error in MDX |
+| two spaces or `\` at the end of a line | a line break, `<br/>`; `<br>` works too, also in MDX |
+| `\*text\*` | `*text*`, not italic |
+
+### Marked, inserted, subscript and superscript
 
 | You write | You get | Plugin |
 | --- | --- | --- |
 | `==marked==` | `<mark>marked</mark>` | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
-| `=r=marked==` | a red marker, `r` is a color key | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
+| `=r=marked==` | a `<mark>` with the class `flexible-marker-red`; any letter from `a` to `z` is a [color](#marker-colors) | [remark-flexible-markers](https://www.npmjs.com/package/remark-flexible-markers) |
 | `++inserted++` | `<ins>inserted</ins>` | [remark-ins](https://www.npmjs.com/package/remark-ins) |
-| `H~2~O`, `21^st^` | H<sub>2</sub>O, 21<sup>st</sup> | [remark-supersub](https://www.npmjs.com/package/remark-supersub) |
-| `HTML` and `*[HTML]: Hyper Text Markup Language` | `<abbr title="Hyper Text Markup Language">HTML</abbr>` for each "HTML" | [remark-abbr](https://www.npmjs.com/package/@richardtowers/remark-abbr) |
-| `:rocket:` | 🚀 | [remark-emoji](https://www.npmjs.com/package/remark-emoji), [remark-gemoji](https://www.npmjs.com/package/remark-gemoji) |
-| `--`, `---`, `"quoted"`, `...` | –, —, “quoted”, … | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
-| `<<quote>>` | « quote » | [remark-guillemets](https://www.npmjs.com/package/remark-guillemets), see [Guillemets](#guillemets) |
-| `(c) 2024`, `Name(tm)` | © 2024, Name™ | see [Symbols](#symbols) |
-| `a <= b`, `+-`, `x (<<) y` | a ≤ b, ±, x ≪ y | [remark-textr](https://www.npmjs.com/package/remark-textr) with the textr plugins of this package |
+| `H~2~O` | H<sub>2</sub>O | [remark-supersub](https://www.npmjs.com/package/remark-supersub) |
+| `21^st^` | 21<sup>st</sup> | [remark-supersub](https://www.npmjs.com/package/remark-supersub) |
 
-### Blocks
+**They can contain other syntax, and can be in other syntax:**
+
+| You write | You get |
+| --- | --- |
+| `==**bold** and [link](url)==` | a `<mark>` that has a `<strong>` and an `<a>` in it |
+| `**==marked==**`, `[==marked==](url)`, `## ==marked==` | a `<mark>` in a `<strong>`, in a link, in a heading |
+| `==++inserted++ H~2~O :rocket:==` | a `<mark>` that has an `<ins>`, a `<sub>` and an emoji in it |
+| `==Hi {props.name}==` | a `<mark>` that has the value in it, in MDX |
+
+- **Marked** and **inserted** text can contain everything that is inline: bold, italic, strikethrough, code, links, images, line breaks, abbreviations, emojis, footnotes, `<kbd>` like elements, expressions in MDX, and each other. They can be in bold, italic, strikethrough, links, headings, lists, table cells, definition lists, footnotes, guillemets, containers and flexible paragraphs.
+- **Subscript** and **superscript** can be in all of them too, but they can contain only plain text and emojis. So, write `**x^2^**`, not `x^**2**^`.
+- There can't be a space next to the inner side of the marks: `== text ==` and `++ text ++` are left as written.
+- A mark can't be in another mark directly: write `=r=a== =b=b==`, not `=r=a =b=b== ==`.
+- They stay in the same paragraph; an empty line ends them.
+
+**When you need the characters themselves:** two `==` or two `++` in the same paragraph make a pair, like in `if a==b and c==d` or in `C++, x++`. Write them in inline code, or put four backslashes before one of them, like `a\\\\==b and c==d`. Two `~` or two `^` make a pair as well, like in `x^2 y^2`; write `x^2^ y^2^`, or use inline code.
+
+#### Marker colors
+
+`a` amber, `b` blue, `c` cyan, `d` brown, `e` espresso, `f` fuchsia, `g` green, `h` hotpink, `i` indigo, `j` jade, `k` kiwi, `l` lime, `m` magenta, `n` navyblue, `o` orange, `p` purple, `q` pink, `r` red, `s` silver, `t` teal, `u` umber, `v` violet, `w` white, `x` gray, `y` yellow, `z` black.
+
+They are class names like `flexible-marker-red`, the styles are yours.
+
+### Typography, symbols and emojis
+
+They are for the text only, a code is never changed.
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| `::: warning My title` … `:::` | a box with a type and a title | [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-containers) |
-| `~> text` | a paragraph with a class, to align or style it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `=> text` | the same paragraph, wrapped in a `<div>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
-| `x \\=> y` | the text `x => y`; a bare `=>` or `~>` splits the paragraph anywhere, so escape it | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `"quoted"`, `'quoted'`, `it's` | “quoted”, ‘quoted’, it’s | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
+| `a -- b`, `a --- b` | a – b, a — b | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants) |
+| `wait...` or `wait..` | wait… | [remark-smartypants](https://www.npmjs.com/package/remark-smartypants), [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `<<quote>>` | « quote », it can contain other syntax like `<<**bold**>>` | [remark-guillemets](https://www.npmjs.com/package/remark-guillemets), see [Guillemets](#guillemets) |
+| `(c) 2024`, `Name(r)`, `Name(tm)` | © 2024, Name®, Name™ | [remark-textr](https://www.npmjs.com/package/remark-textr), see [Symbols](#symbols) |
+| `a <= b`, `a >= b` | a ≤ b, a ≥ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `a (<<) b`, `a (>>) b` | a ≪ b, a ≫ b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `2 (x) 3`, `6 (/) 2`, `6 (÷) 2` | 2 × 3, 6 ∕ 2, 6 ÷ 2 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `5 (-) 2`, `5 (+) 2` | 5 − 2, 5 + 2, with the real minus sign | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `5 +- 1` | 5 ± 1 | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `what????`, `no!!!!!`, `a,, b`, `a , b` | what???, no!!!, a, b, a, b | [remark-textr](https://www.npmjs.com/package/remark-textr) |
+| `:rocket:`, `:+1:`, `:tr:` | 🚀, 👍, 🇹🇷; an unknown one is left as written | [remark-gemoji](https://www.npmjs.com/package/remark-gemoji), [remark-emoji](https://www.npmjs.com/package/remark-emoji) |
+| `:)`, `:D`, `;)`, `:(`, `<3` | 😃, 😄, 😉, 😦, ❤️ | [remark-emoji](https://www.npmjs.com/package/remark-emoji) |
+| `HTML` and `*[HTML]: Hyper Text Markup Language` | `<abbr title="Hyper Text Markup Language">HTML</abbr>` for each "HTML" | [remark-abbr](https://www.npmjs.com/package/@richardtowers/remark-abbr) |
+
+The definition of an abbreviation, `*[HTML]: …`, is written on its own line, anywhere in the document, and is not shown.
+
+### Paragraphs
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `text` | `<p>text</p>` | |
+| `~> text` | `<p class="flexible-paragraph">text</p>` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `=> text` | the same paragraph, wrapped in a `<div class="flexible-paragraph-wrapper">` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~\|> text` | a centered paragraph | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~:\|> text`, `~\|:> text`, `~::> text` | a paragraph that is aligned to the left, to the right, or justified | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~w> text` | a paragraph with the class `flexiparaph-warning`; any letter or digit is a [class](#paragraph-classes) | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `~aw\|> text`, `~:w> text`, `~w:> text` | the classes and the alignment together: centered with two classes, left, right | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+| `x \\=> y`, `x \\~> y` | the text `x => y`, `x ~> y` | [remark-flexible-paragraphs](https://www.npmjs.com/package/remark-flexible-paragraphs) |
+
+- Everything that is written with `~` can be written with `=` as well, for the paragraph in a `<div>`: `=w|> text`.
+- The paragraph can contain everything that is inline, like `~|> **bold** ==marked==`.
+- A bare `=>` or `~>` starts a new paragraph anywhere in the text, so escape it with two backslashes, or use inline code. There must be a text after it.
+
+#### Paragraph classes
+
+`a` alert, `b` blue, `c` caution, `d` danger, `e` error, `f` framed, `g` green, `h` horizontal, `i` info, `j` jumbo, `k` kindle, `l` lokum, `m` menu, `n` note, `o` ordinary, `p` pack, `q` quantity, `r` red, `s` success, `t` tip, `u` unified, `v` verticle, `w` warning, `x` xray, `y` yellow, `z` zigzag, and `0` to `9` for `type-0` to `type-9`.
+
+They are class names like `flexiparaph-warning`, the styles are yours.
+
+### Headings
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `# Title` … `###### Title` | `<h1>` … `<h6>`, each with an ID like `title` and a link to itself | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug), [rehype-autolink-headings](https://www.npmjs.com/package/rehype-autolink-headings) |
+| the same heading twice | the IDs `title` and `title-1` | [rehype-flexible-slug](https://www.npmjs.com/package/rehype-flexible-slug) |
+| `## Title {#my-id}` | the ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
+| `## Title \|\|my-id\|\|` | the same, in another way | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
+
+A heading can contain everything that is inline, like `## The **bold** ==title==`; the ID and the table of contents have its text.
+
+### Lists, blockquotes, tables and footnotes
+
+| You write | You get | Plugin |
+| --- | --- | --- |
+| `- item`, `* item` or `+ item` | an unordered list | |
+| `1. item` | an ordered list; `3. item` starts it from 3 | |
+| `- [x] done` and `- [ ] to do` | a task list, with checkboxes | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
+| `> text` | a blockquote | |
+| `---` on its own line | `<hr/>` | |
+| `\| a \| b \|` and `\| :- \| -: \|` below it | a table, whose columns are aligned to the left and to the right; `:-:` is for the center | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
 | `Apple` and `: A fruit.` on the next line | a definition list, `<dl>` with `<dt>` and `<dd>` | [remark-definition-list](https://www.npmjs.com/package/remark-definition-list) |
-| `Fact^[the note]` | a footnote, written in place | [remark-inline-footnote](https://www.npmjs.com/package/remark-inline-footnote) |
+| `Fact[^1]` and `[^1]: The note.` | a footnote; the notes are listed at the end, with links back | [remark-gfm](https://www.npmjs.com/package/remark-gfm) |
+| `Fact^[The note.]` | a footnote, written in place | [remark-inline-footnote](https://www.npmjs.com/package/remark-inline-footnote) |
+
+- A list item, a blockquote and a definition can contain other blocks, when they are indented (or start with `>` in a blockquote): lists, codes, containers and more.
+- A table cell, a term and a footnote written in place can contain everything that is inline. To write a `|` in a table cell, escape it, `\|`; for a new line, write `<br>`.
+- A term can have more than one definition, and a definition can belong to more than one term.
+
+### Containers
+
+With [remark-flexible-containers](https://www.npmjs.com/package/remark-flexible-containers). A container starts with `:::`, a type and an optional title, and ends with `:::`.
+
+```markdown
+::: warning Be careful
+The text with **bold** and a list:
+
+- item
+
+:::
+```
+
+gives
+
+```html
+<admonition class="remark-container warning" data-type="warning" data-title="Be Careful">
+  <p>The text with <strong>bold</strong> and a list:</p>
+  <ul><li>item</li></ul>
+</admonition>
+```
+
+It is an `<admonition>` element, so provide a component for it, which gets `data-type` and `data-title`, for example `components: { admonition: MyAdmonition }`.
+
+| You write | You get |
+| --- | --- |
+| `::: warning Be careful` | `data-type="warning"`, `data-title="Be Careful"`; the first letters of the title are made uppercase |
+| `::: warning` | `data-title="Warning"`, the type is the title |
+| `:::` | an `<admonition>` without a type and a title |
+| `::: details More` | `<details>` with `<summary>More</summary>`, not an `<admonition>` |
+| `::: details {@open} More` | the same, opened at first |
+| `::: info {section#my-id.my-class} Title` | `<section id="my-id">` with `my-class`, instead of the `<admonition>`; the tag name, ID, class and `@attribute` are all optional |
+| `::: info Title {span.my-class}` | the title is added as an element too, a `<span>` with `my-class` |
+
+- The type can be any word, like `tip`, `info` or `my-type`; it is a class name too.
+- **In MDX**, escape the curly braces, since they are for the expressions: `::: details \{@open\} More`. This works in markdown too.
+- The container can contain everything: paragraphs, lists, tables, codes, headings and other containers.
+- For a container in another one, use more colons outside, and leave empty lines around the inner one:
+
+  ```markdown
+  :::: info Outer
+
+  ::: tip Inner
+  text
+  :::
+
+  ::::
+  ```
+
+- The title is plain text; no bold, link or expression.
+- There must be an empty line before and after the container, and also before the closing `:::` if a list, a blockquote or a table is just above it.
 
 ### Code
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| ```` ```js:file.js ```` | a title above the code | [remark-flexible-code-titles](https://www.npmjs.com/package/remark-flexible-code-titles) |
-| ```` ```js {1,3} showLineNumbers ```` | colored code, with line numbers and highlighted lines | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
+| ```` ```js ```` | a code block with colors, for the language; `<pre>` has `data-language="js"` | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus), [rehype-pre-language](https://www.npmjs.com/package/rehype-pre-language) |
+| ```` ```js:file.js ```` | the title `file.js` above the code, without a space in it | [remark-flexible-code-titles](https://www.npmjs.com/package/remark-flexible-code-titles) |
+| ```` ```:title ```` | a title without a language | [remark-flexible-code-titles](https://www.npmjs.com/package/remark-flexible-code-titles) |
+| ```` ```js {1,3-4} ```` | the lines 1, 3 and 4 have the class `highlight-line` | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
+| ```` ```js showLineNumbers ```` | the lines have the class `line-number` and their number in `line`; `showLineNumbers=5` starts from 5 | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
+| ```` ```js:file.js {1} showLineNumbers ```` | all together | |
+| ```` ```diff ```` | the lines that start with `+` and `-` have the class `inserted` and `deleted` | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
+| ```` ```diff-js ```` | the same, with the colors of the language | [rehype-prism-plus](https://www.npmjs.com/package/rehype-prism-plus) |
 
-### Headings and images
+- Each code block is in a `<div class="remark-code-container">`, and each line is a `<span class="code-line">`.
+- An unknown language is not an error, there are just no colors.
+- The colors need a [Prism](https://prismjs.com/) style, which is yours.
+- A code block that is made with four spaces works only in markdown, since MDX doesn't have it.
+
+### Images, videos and audio
+
+With [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit). The **file extension**, the **first character of the alt**, the **brackets around the URL** and the **part after `>` in the title** make the difference.
+
+| You write | You get |
+| --- | --- |
+| `![alt](image.png "title")` | `<img src="image.png" alt="alt" title="title"/>` |
+| `![](video.mp4)` | a `<video>`, out of the paragraph; for `mp4`, `webm`, `ogv`, `mov`, `mkv` and `avi` |
+| `![](audio.mp3)` | an `<audio>`, out of the paragraph; for `mp3`, `wav`, `ogg`, `m4a`, `aac` and `flac` |
+| `![~](video.mp4)` | the `<video>` or `<audio>` stays in the paragraph |
+| `![^Caption](image.png)` | a `<figure>` with the image and `<figcaption>Caption</figcaption>` |
+| `![^^alt](image.png)` | a `<figure>` without a caption |
+| `![&alt](image.png)` | the image is taken out of the paragraph, without a `<figure>` |
+| `![alt]([image.png])` or `![alt]((image.png))` | the image is a link to itself, which opens in a new tab |
+| `![^Caption]([image.png])` | the whole `<figure>` is the link |
+| `![^Caption]((image.png))` | only the image in the `<figure>` is the link |
+| `[![alt](image.png)](url)` | the image is a link to another place; `![^Caption](…)` works in it too |
+| `![alt](image.png "title > 640x480")` | the width and the height; `640x` or `x480` for only one, `50%x10rem` goes to the style |
+| `![alt](image.png "> .my-class #my-id loading=lazy")` | the class, the ID and the attributes, without a title |
+| `![](video.mp4 "> controls autoplay loop muted")` | the attributes of the video |
+| `![alt](image.png "> style=color:red;width:50%")` | the style, without spaces in it |
+
+- They can be combined: `![^Caption]([image.png] "title > 640x480 .my-class")`. They work with the references too, like `![alt][ref]`.
+- The caption is plain text. A bold in it loses its style, and `==marked==` is left as written.
+- `<video>` and `<audio>` have no `controls` unless you write it.
+- They work for the elements `<img>`, `<video>` and `<audio>` as well: `<img src="[image.png]" alt="^Caption" />`.
+
+### Expressions, in MDX
+
+Only for MDX; in markdown, they are left as written. The values come from the props, the `scope` or the frontmatter, according to your integration.
 
 | You write | You get | Plugin |
 | --- | --- | --- |
-| `## Title {#my-id}` | the heading ID that you choose, without spaces in MDX | [remark-custom-header-id](https://www.npmjs.com/package/remark-custom-header-id) |
-| `![^Caption](image.png)` | a `<figure>` with the caption, which can have an expression like `{data.alt}` in MDX | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
-| `![{data.alt}](image.png)` | the value in the alt, in MDX; it works in the URL and the title too, and for links | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
-| `![](video.mp4)` | a `<video>` | [rehype-image-toolkit](https://www.npmjs.com/package/rehype-image-toolkit) |
+| `Hi {name}, {1 + 1}` | the values | |
+| `{/* comment */}` | nothing | |
+| `**{name}**`, `==Hi {name}==`, `<<{name}>>`, `[{name}](url)` | the value, in other syntax; not in `~{name}~` and `^{name}^` | |
+| `[text](/users/{id} "{title}")` | the values in the URL and in the title | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
+| `![{data.alt}](/images/{file} "{title}")` | the values in the alt, in the URL and in the title | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate), [remark-mdx-tolerant](https://www.npmjs.com/package/remark-mdx-tolerant) |
+| `![^{data.alt}](image.png)` | the value in the alt and in the caption | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
+| `` `npm i pkg@{{version}}` `` | the value in the inline code, with double curly braces | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
+| `{{version}}` in a code block | the value, if the colors don't split it, so it works in a string or a comment; not in a code block that has only one line | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
+| `{process.env.KEY}` | nothing, since it is a dangerous expression | [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions) |
+
+### HTML and components
+
+| You write | In markdown | In MDX |
+| --- | --- | --- |
+| `<kbd>Ctrl</kbd>`, `==<kbd>Ctrl</kbd>==` | works | works |
+| `<span style="color:red">` | works | an error, write `style={{ color: "red" }}` |
+| `<div>` with markdown in it, between empty lines | works | works |
+| `<MyComponent />` | removed | your component; nothing, if you don't provide it, but an error if the document has nothing else |
+| `<!-- comment -->` | not shown | an error, write `{/* comment */}` |
+| `<br>` and `<hr>` | works | works, see [`<` in MDX](#-in-mdx) |
+
+### What is not included
+
+Math like `$x$`, and the GitHub alerts like `> [!NOTE]`, which stay as they are; use a [container](#containers) instead of an alert.
 
 ### Done for you
 
