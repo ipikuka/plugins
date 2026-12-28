@@ -21,6 +21,25 @@ A warm thanks 🙌 to [@ErfanEbrahimnia](https://github.com/ErfanEbrahimnia), [@
 
 **`@ipikuka/plugins`** provides **`remarkPlugins`**, **`rehypePlugins`**, **`recmaPlugins`** for [**`@mdx-js/mdx`**][@mdx-js/mdx] and related projects like [**`next-mdx-remote`**][next-mdx-remote] and [**`next-mdx-remote-client`**][next-mdx-remote-client].
 
+With **`@ipikuka/plugins`**, markdown/MDX content supports:
++ **bold texts**, **italic texts**, **strikethrough texts**, **links**, **autolinks**,
++ **marked texts** in colors, **inserted texts**, **subscripts**, **superscripts**,
++ **smart quotes and dashes**, **guillemets**, **symbols** such as ©, ™, ≤, × and ±,
++ **emojis** such as `:rocket:`, **emoticons** such as `:)`,
++ **abbreviations**,
++ **centered paragraphs**, **aligned paragraphs**, **paragraphs with a class**,
++ **headings**, **custom heading IDs**, **autolink for headings**,
++ **table of contents (TOC)**,
++ **lists**, **task lists**, **blockquotes**, **horizontal rules**, **tables**, **definition lists**,
++ **footnotes**, **inline footnotes**,
++ **containers**, **admonitions**, **callouts**, **details**,
++ **highlighted and numbered code fences**, **diff code fences**, **code titles**,
++ **enhanced markdown image syntax**, **figures with captions**, **videos and audio**, **image sizes and attributes**,
++ **values in links, images and inline code**, in MDX,
++ **removed dangerous expressions** such as `{process.env.KEY}`, in MDX.
+
+To see what you can write in markdown and MDX, and what you get on the page for each syntax, see [What you can write](#what-you-can-write).
+
 ## When should I use this?
 
 If you don't want to install and configure any specific remark, rehype and recma plugin; **`@ipikuka/plugins`** provides you a plugin list that is opinionated and well tested. It also helps creating **table of contents (TOC)** for markdown/mdx content out of the box via **`rehype-flexible-toc`**. See [What you can write](#what-you-can-write) for the syntax that the plugins add.
