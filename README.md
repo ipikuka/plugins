@@ -342,7 +342,7 @@ The standard markdown, with [`remark-gfm`](https://www.npmjs.com/package/remark-
 - A mark can't be in another mark directly: write `=r=a== =b=b==`, not `=r=a =b=b== ==`.
 - They stay in the same paragraph; an empty line ends them.
 
-**When you need the characters themselves:** two `==` or two `++` in the same paragraph make a pair, like in `if a==b and c==d` or in `C++, x++`. Write them in inline code, or put four backslashes before one of them, like `a\\\\==b and c==d`. Two `~` or two `^` make a pair as well, like in `x^2 y^2`; write `x^2^ y^2^`, or use inline code.
+**When you need the characters themselves:** two `==` or two `++` in the same paragraph make a pair, like in `if a==b and c==d` or in `C++, x++`. Write them in inline code, or put two backslashes before one of them, like `a\\==b and c==d`. Two `~` or two `^` make a pair as well, like in `x^2 y^2`; write `x^2^ y^2^`, or use inline code.
 
 #### Marker colors
 
@@ -388,7 +388,7 @@ The definition of an abbreviation, `*[HTML]: …`, is written on its own line, a
 
 - Everything that is written with `~` can be written with `=` as well, for the paragraph in a `<div>`: `=w|> text`.
 - The paragraph can contain everything that is inline, like `~|> **bold** ==marked==`.
-- A bare `=>` or `~>` starts a new paragraph anywhere in the text, so escape it with two backslashes, or use inline code. There must be a text after it.
+- A bare `=>` or `~>` starts a new paragraph anywhere in the text, so escape it with two backslashes, or use inline code.
 
 #### Paragraph classes
 
@@ -535,7 +535,7 @@ Only for MDX; in markdown, they are left as written. The values come from the pr
 | `![{data.alt}](/images/{file} "{title}")` | the values in the alt, in the URL and in the title | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate), [remark-mdx-tolerant](https://www.npmjs.com/package/remark-mdx-tolerant) |
 | `![^{data.alt}](image.png)` | the value in the alt and in the caption | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
 | `` `npm i pkg@{{version}}` `` | the value in the inline code, with double curly braces | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
-| `{{version}}` in a code block | the value, if the colors don't split it, so it works in a string or a comment; not in a code block that has only one line | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
+| `{{version}}` in a code block | the value, if the colors don't split it, so it works in a string or a comment | [recma-mdx-interpolate](https://www.npmjs.com/package/recma-mdx-interpolate) |
 | `{process.env.KEY}` | nothing, since it is a dangerous expression | [remark-mdx-remove-expressions](https://www.npmjs.com/package/remark-mdx-remove-expressions) |
 
 ### HTML and components
@@ -545,7 +545,8 @@ Only for MDX; in markdown, they are left as written. The values come from the pr
 | `<kbd>Ctrl</kbd>`, `==<kbd>Ctrl</kbd>==` | works | works |
 | `<span style="color:red">` | works | an error, write `style={{ color: "red" }}` |
 | `<div>` with markdown in it, between empty lines | works | works |
-| `<MyComponent />` | removed | your component; nothing, if you don't provide it, but an error if the document has nothing else |
+| `<MyComponent />` | removed | your component; nothing, if you don't provide it |
+| `<Tabs.Item />` | left as written | your component; nothing, if you don't provide `Tabs` |
 | `<!-- comment -->` | not shown | an error, write `{/* comment */}` |
 | `<br>` and `<hr>` | works | works, see [`<` in MDX](#-in-mdx) |
 
