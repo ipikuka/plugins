@@ -63,8 +63,9 @@ In MDX, `rehype-raw` runs only if there is an HTML node, which happens only if y
 The **recma plugins** (only for MDX content) that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - recma-mdx-escape-missing-components
-- recma-mdx-change-props
 - recma-mdx-interpolate
+
+In MDX, `props` are the props of the document, as in `@mdx-js/mdx`: `<Content color="red" />` is `{props.color}` in the document. So, a `props` key in the `scope` is not reachable, give it another name.
 
 ## Installation
 

@@ -1318,7 +1318,7 @@ describe("recma plugins", () => {
   });
 
   // ******************************************
-  test("recma-mdx-change-props in MDX", async () => {
+  test("a props key in the scope is shadowed in MDX", async () => {
     const source = dedent`
       ---
       title: Article
@@ -1334,13 +1334,13 @@ describe("recma plugins", () => {
     const formattedResult = await prettier.format(result, { parser: "mdx" });
 
     expect(formattedResult).toMatchInlineSnapshot(`
-      "<p>Hello world</p>
+      "<p>Hello </p>
       "
     `);
   });
 
   // ******************************************
-  test("recma-mdx-change-props in markdown", async () => {
+  test("an expression in markdown is text", async () => {
     const source = dedent`
       ---
       title: Article
