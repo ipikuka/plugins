@@ -29,8 +29,8 @@ The **remark plugins** that exposed by **`@ipikuka/plugins`**:\
 _(exactly in specific order below)_
 - @richardtowers/remark-abbr
 - remark-abbr-text (internal, gives the text of an abbreviation to the plugins after, like smartypants)
-- remark-mdx-tolerant
-- remark-mdx-remove-expressions (onlyDangerousExpressions)
+- remark-mdx-tolerant (only for MDX)
+- remark-mdx-remove-expressions (only for MDX, onlyDangerousExpressions)
 - remark-smartypants
 - remark-flexible-markers
 - remark-ins
